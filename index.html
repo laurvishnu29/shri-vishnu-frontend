@@ -1,50 +1,3313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shri Vishnu App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>श्री विष्णु APP - नगलिया गौरौला</title>
+
+  <!-- Google Fonts: Noto Sans Devanagari & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', '"Poppins"', 'sans-serif'],
+          },
+          colors: {
+            brandPurple: '#7c3aed',
+            brandCoral: '#ff6b6b',
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    body {
-      font-family: sans-serif;
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 0 16px;
+    :root {
+      --bg-app: #f6f4fb;
+      --purple-1: #7c3aed;
+      --purple-2: #a855f7;
+      --coral-1: #ff6b6b;
+      --coral-2: #ff9466;
     }
-    button {
-      padding: 10px 16px;
-      font-size: 16px;
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-app);
+      color: #1e1b4b;
+      font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+      overscroll-behavior-y: none;
+    }
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-app);
+      padding-bottom: 102px;
+      position: relative;
+      box-shadow: 0 0 40px rgba(124, 58, 237, 0.08);
+    }
+    .ios-card {
+      background: #ffffff;
+      border: 1px solid rgba(124, 58, 237, 0.08);
+      box-shadow: 0 6px 20px rgba(30, 27, 75, 0.05);
+    }
+    .coral-card {
+      background: linear-gradient(135deg, #ff6f61 0%, #ff9a62 100%);
+      box-shadow: 0 10px 24px rgba(255, 111, 97, 0.28);
+    }
+    .purple-card {
+      background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+    }
+    .tap-scale {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
       cursor: pointer;
     }
-    pre {
-      background: #111;
-      color: #0f0;
-      padding: 12px;
-      border-radius: 6px;
-      overflow-x: auto;
+    .tap-scale:active {
+      transform: scale(0.96);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(124, 58, 237, 0.12);
+      box-shadow: 0 -8px 28px rgba(30, 27, 75, 0.09);
+    }
+    .nav-btn.active {
+      color: #7c3aed;
+    }
+    .nav-btn.active .nav-pill {
+      background: rgba(124, 58, 237, 0.12);
+    }
+    .home-center-btn {
+      background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.38);
+      border: 4px solid #ffffff;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .nav-btn.active .home-center-btn {
+      background: linear-gradient(135deg, #6d28d9 0%, #ff6f61 100%);
+      box-shadow: 0 10px 24px rgba(255, 111, 97, 0.42);
+      transform: translateY(-2px);
+    }
+    .filter-pill.active {
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+    }
+    .banner-text-shadow {
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9), 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+    .banner-text-shadow-dark {
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+    .tab-section {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-box {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      z-index: 9999;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 92%;
+    }
+    .toast-box.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .carousel-track {
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    .carousel-slide {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    #intro-splash {
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #intro-splash.intro-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <h1>Shri Vishnu App</h1>
-  <button id="checkBtn">Test Backend Connection</button>
-  <pre id="output">Button dabao check karne ke liye...</pre>
+  <!-- ==================== PURE FULLSCREEN LOADING ANIMATION SPLASH (NO EXTRA TEXT/UI) ==================== -->
+  <div id="intro-splash" onclick="unmuteIntroSilently()" class="fixed inset-0 z-[100] bg-black flex items-center justify-center overflow-hidden select-none">
+    <div class="relative w-full max-w-[480px] h-full overflow-hidden bg-black">
+      <video id="intro-video" class="w-full h-full object-cover block" playsinline webkit-playsinline preload="auto"></video>
+    </div>
+  </div>
 
+  <div id="toast" class="toast-box bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">अपडेट सेव हो गया!</span>
+  </div>
+
+  <div class="app-shell">
+    <!-- ==================== HEADER SUNRISE BANNER ==================== -->
+    <header class="relative overflow-hidden rounded-b-[28px] shadow-lg select-none" id="app-header">
+      <div id="header-bg-wrap" class="relative h-52 w-full overflow-hidden">
+        <svg id="default-banner-svg" viewBox="0 0 480 240" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f3e8ff" />
+              <stop offset="45%" stop-color="#ffedd5" />
+              <stop offset="100%" stop-color="#fed7aa" />
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="55%" r="36%">
+              <stop offset="0%" stop-color="#fff7ed" stop-opacity="1" />
+              <stop offset="45%" stop-color="#fdba74" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#fdba74" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#84cc16" />
+              <stop offset="100%" stop-color="#4d7c0f" />
+            </linearGradient>
+            <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#65a30d" />
+              <stop offset="100%" stop-color="#15803d" />
+            </linearGradient>
+          </defs>
+          <rect width="480" height="240" fill="url(#skyGrad)" />
+          <circle cx="240" cy="138" r="95" fill="url(#sunGlow)" />
+          <circle cx="240" cy="138" r="28" fill="#fffbeb" />
+          <ellipse cx="95" cy="116" rx="46" ry="12" fill="#ffffff" opacity="0.75" />
+          <ellipse cx="385" cy="112" rx="52" ry="13" fill="#ffffff" opacity="0.7" />
+          <path d="M272 105 Q277 100 282 105 Q287 100 292 105" stroke="#581c87" stroke-width="1.8" fill="none" opacity="0.65" />
+          <path d="M298 96 Q302 92 306 96 Q310 92 314 96" stroke="#581c87" stroke-width="1.5" fill="none" opacity="0.55" />
+          <path d="M0 165 Q120 130 245 162 Q365 130 480 158 L480 240 L0 240 Z" fill="url(#hillBack)" />
+          <path d="M0 182 Q150 154 250 178 Q370 158 480 180 L480 240 L0 240 Z" fill="url(#hillFront)" />
+          <path d="M240 152 Q215 178 258 202 Q285 218 232 240 L264 240 Q312 216 276 196 Q234 176 247 152 Z" fill="#fef3c7" opacity="0.92" />
+          <rect x="44" y="148" width="6" height="36" fill="#78350f" />
+          <circle cx="47" cy="142" r="18" fill="#16a34a" />
+          <rect x="78" y="170" width="42" height="28" rx="2" fill="#fff7ed" />
+          <polygon points="72,172 99,150 126,172" fill="#ea580c" />
+          <rect x="94" y="182" width="10" height="16" fill="#9a3412" />
+          <rect x="82" y="177" width="7" height="7" fill="#38bdf8" />
+          <rect x="342" y="166" width="44" height="30" rx="2" fill="#fffbeb" />
+          <polygon points="336,168 364,146 392,168" fill="#dc2626" />
+          <rect x="358" y="179" width="11" height="17" fill="#7c2d12" />
+          <rect x="346" y="174" width="7" height="7" fill="#38bdf8" />
+          <rect x="404" y="174" width="42" height="26" rx="2" fill="#fff7ed" />
+          <polygon points="398,176 425,156 452,176" fill="#f97316" />
+          <rect x="419" y="184" width="10" height="16" fill="#9a3412" />
+          <rect x="456" y="145" width="7" height="40" fill="#78350f" />
+          <circle cx="459" cy="138" r="20" fill="#ea580c" opacity="0.9" />
+        </svg>
+        <img id="custom-banner-img" src="" alt="नगलिया गौरौला" class="hidden w-full h-full object-cover" />
+        <div id="banner-scrim" class="hidden absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/35"></div>
+
+        <!-- Top Controls Overlay -->
+        <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+          <button id="bell-trigger" class="tap-scale relative w-11 h-11 rounded-full bg-white/95 shadow-md flex items-center justify-center text-purple-700 text-lg" aria-label="सूचनाएं">
+            <i class="fa-solid fa-bell"></i>
+            <span class="absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+          </button>
+
+          <button onclick="switchTab('games')" class="tap-scale flex items-center gap-1.5 bg-white/95 pl-2.5 pr-3.5 py-2 rounded-full shadow-md border border-purple-100">
+            <span class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-600 to-fuchsia-500 text-white text-xs flex items-center justify-center">🧠</span>
+            <span class="text-xs font-extrabold text-purple-900">माइंड</span>
+          </button>
+        </div>
+
+        <!-- Village Title Overlay (Secret Admin Trigger: 5 taps) -->
+        <div id="title-trigger" class="absolute inset-x-0 top-12 text-center px-4 z-10 cursor-pointer">
+          <h1 id="header-title-hi" class="text-[28px] leading-tight font-black text-[#2e1065] banner-text-shadow tracking-tight">नगलिया गौरौला</h1>
+          <p id="header-title-en" class="text-[11px] font-extrabold tracking-[0.22em] text-[#4c1d95] banner-text-shadow mt-0.5 uppercase">NAGLIYA GAUROLA</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB: CONTACTS (संपर्क - 1st Left Icon) ==================== -->
+    <main id="tab-contacts" class="tab-section px-4 pt-4 space-y-4">
+      <div>
+        <h2 class="text-base font-black text-slate-900 mb-2.5">🚨 आपातकालीन नंबर</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="tel:112" class="ios-card tap-scale rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">🚨</span>
+            <div class="min-w-0"><p class="text-xs font-extrabold text-slate-900 truncate">आपातकाल</p><p class="text-sm font-black text-rose-600">112</p></div>
+          </a>
+          <a href="tel:100" class="ios-card tap-scale rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg shrink-0">👮</span>
+            <div class="min-w-0"><p class="text-xs font-extrabold text-slate-900 truncate">पुलिस</p><p class="text-sm font-black text-blue-600">100</p></div>
+          </a>
+          <a href="tel:108" class="ios-card tap-scale rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">🚑</span>
+            <div class="min-w-0"><p class="text-xs font-extrabold text-slate-900 truncate">एम्बुलेंस</p><p class="text-sm font-black text-emerald-600">108</p></div>
+          </a>
+          <a href="tel:101" class="ios-card tap-scale rounded-2xl p-3 flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-lg shrink-0">🚒</span>
+            <div class="min-w-0"><p class="text-xs font-extrabold text-slate-900 truncate">फायर ब्रिगेड</p><p class="text-sm font-black text-orange-600">101</p></div>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-base font-black text-slate-900">🏪 गाँव की दुकानें व सेवाएँ</h2>
+        </div>
+        <input id="contact-search" type="text" placeholder="नाम, दुकान या सेवा खोजें..." class="w-full px-4 py-3 rounded-2xl bg-white border border-purple-100 text-xs font-semibold outline-none focus:border-purple-500 shadow-sm mb-3" />
+        <div id="contacts-list" class="space-y-3"></div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB: MIND GAMES (गेम्स - 2nd Icon) ==================== -->
+    <main id="tab-games" class="tab-section px-4 pt-4 space-y-4">
+      <section id="games-auth-gate" class="hidden ios-card rounded-3xl p-5 text-center space-y-3">
+        <div class="w-16 h-16 mx-auto rounded-3xl bg-purple-100 text-purple-700 flex items-center justify-center text-3xl">🎓</div>
+        <h2 class="text-base font-black text-slate-900">माइंड गेम प्रोफ़ाइल बनाएँ या लॉगिन करें</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">अपनी कक्षा एक बार चुनकर यूनीक यूज़रनेम और पासवर्ड बनाएँ। अगली बार लॉगिन करने पर आपका XP और रैंक वहीं से शुरू होगा!</p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="openAuthModal('register', false)" class="tap-scale py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black shadow-md">नया अकाउंट</button>
+          <button onclick="openAuthModal('login', false)" class="tap-scale py-3 rounded-2xl bg-purple-50 text-purple-800 border border-purple-200 text-xs font-black">लॉगिन करें</button>
+        </div>
+      </section>
+
+      <div id="games-main-area" class="space-y-4">
+        <section class="purple-card rounded-3xl p-4 text-white">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shrink-0">🎓</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h2 id="stu-name" class="text-base font-black truncate">छात्र</h2>
+                  <span id="stu-rank-badge" class="text-[10px] font-extrabold bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">ब्रॉन्ज़</span>
+                </div>
+                <p id="stu-meta" class="text-[11px] opacity-90 truncate">@user</p>
+              </div>
+            </div>
+            <span id="stu-class-lock" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-white/20 text-[10px] font-extrabold border border-white/25">🔒 कक्षा 8</span>
+          </div>
+
+          <p class="text-[10px] opacity-85 mt-2 bg-black/15 rounded-xl px-2.5 py-1.5">
+            🔒 कक्षा लॉक है। कक्षा बदलने के लिए <strong>सेटिंग्स → मेरी प्रोफ़ाइल बदलें</strong> में जाएँ।
+          </p>
+
+          <div class="grid grid-cols-3 gap-2 mt-3">
+            <div class="bg-white/15 rounded-2xl p-2.5 text-center">
+              <div class="text-[10px] opacity-85 font-semibold">पढ़ाई XP</div>
+              <div id="stu-xp" class="text-lg font-black">0</div>
+            </div>
+            <div class="bg-white/15 rounded-2xl p-2.5 text-center">
+              <div class="text-[10px] opacity-85 font-semibold">डेली स्ट्रीक</div>
+              <div id="stu-streak" class="text-lg font-black">🔥 1</div>
+            </div>
+            <div class="bg-white/15 rounded-2xl p-2.5 text-center">
+              <div class="text-[10px] opacity-85 font-semibold">क्विज़ जीते</div>
+              <div id="stu-wins" class="text-lg font-black">0</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-2 gap-2 bg-white p-1.5 rounded-2xl ios-card">
+          <button id="subtab-games-btn" onclick="switchGameSubtab('list')" class="py-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow">🎮 सभी 11 गेम्स</button>
+          <button id="subtab-lb-btn" onclick="switchGameSubtab('lb')" class="py-2 rounded-xl text-xs font-extrabold text-slate-600">🏆 गाँव लीडरबोर्ड</button>
+        </div>
+
+        <section id="games-list-view" class="space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-black text-purple-900">📚 पढ़ाई के गेम्स (XP व रैंक मिलेगा)</h3>
+              <span id="active-class-pill" class="text-[10px] font-extrabold bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full">कक्षा 8</span>
+            </div>
+            <div id="study-games-grid" class="grid grid-cols-2 gap-3"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-black text-slate-800">🎉 मनोरंजन गेम्स (सिर्फ़ फन — कोई XP नहीं)</h3>
+              <span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0 XP</span>
+            </div>
+            <div id="fun-games-grid" class="grid grid-cols-2 gap-3"></div>
+          </div>
+        </section>
+
+        <section id="games-lb-view" class="hidden space-y-2.5"></section>
+      </div>
+    </main>
+
+    <!-- ==================== TAB: HOME (होम - BIG CENTER DEFAULT TAB) ==================== -->
+    <main id="tab-home" class="tab-section active px-4 pt-4 space-y-4">
+      <section class="grid grid-cols-2 gap-3">
+        <div class="coral-card rounded-3xl p-4 text-white relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold opacity-95">मौसम</span>
+            <span class="text-xl">⛅</span>
+          </div>
+          <div id="weather-temp" class="text-3xl font-black mt-2 tracking-tight">28°C</div>
+          <div id="weather-loc" class="text-[11px] font-semibold opacity-95 mt-0.5">नगलिया गौरौला</div>
+        </div>
+
+        <div class="purple-card rounded-3xl p-4 text-white relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold opacity-95">मंडी भाव</span>
+            <span class="text-xl">🌾</span>
+          </div>
+          <div class="mt-2 space-y-0.5 text-xs font-extrabold">
+            <div id="mandi-wheat">गेहूँ: ₹2150/qtl</div>
+            <div id="mandi-paddy">धान: ₹1900/qtl</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="feed-filters">
+        <button data-filter="all" class="filter-pill active tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-white border border-purple-100 text-slate-700 shadow-sm">सब</button>
+        <button data-filter="video" class="filter-pill tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-white border border-purple-100 text-slate-700 shadow-sm">🎬 वीडियो / रील</button>
+        <button data-filter="photo" class="filter-pill tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-white border border-purple-100 text-slate-700 shadow-sm">🖼️ फोटो</button>
+        <button data-filter="notice" class="filter-pill tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-white border border-purple-100 text-slate-700 shadow-sm">📢 सूचना</button>
+        <button data-filter="agri" class="filter-pill tap-scale shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-white border border-purple-100 text-slate-700 shadow-sm">🌾 कृषि</button>
+      </section>
+
+      <section class="ios-card rounded-3xl p-3.5 bg-gradient-to-r from-white via-purple-50/40 to-rose-50/50">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 mb-1">विज्ञापन (AD)</span>
+            <h3 id="ad-title" class="text-sm font-extrabold text-slate-900 truncate">श्री गणेश बीज एवं खाद भंडार, नगलिया गौरौला</h3>
+            <p id="ad-desc" class="text-[11px] text-slate-600 line-clamp-1 mt-0.5">उन्नत किस्म के बीज व कृषि दवाइयाँ उचित मूल्य पर उपलब्ध</p>
+          </div>
+          <a id="ad-call-btn" href="tel:+919876543210" class="tap-scale shrink-0 px-4 py-2.5 rounded-full text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 shadow-md">कॉल करें</a>
+        </div>
+      </section>
+
+      <!-- News Feed with Inline Video/Reel Autoplay + Instagram/FB Swipeable Photo/Video Carousel -->
+      <section id="news-feed" class="space-y-4"></section>
+    </main>
+
+    <!-- ==================== TAB: HELP / REPORT (मदद - 4th Icon) ==================== -->
+    <main id="tab-help" class="tab-section px-4 pt-4 space-y-4">
+      <div class="coral-card rounded-3xl p-4 text-white">
+        <h2 class="text-base font-black">📩 ग्राम समस्या / सुझाव भेजें</h2>
+        <p class="text-xs opacity-95 mt-1">बिजली, पानी, सड़क या किसी भी जानकारी के लिए यहाँ से सीधे एडमिन को संदेश भेजें।</p>
+      </div>
+
+      <form id="help-report-form" class="ios-card rounded-3xl p-4 space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">आपका नाम *</label>
+          <input id="help-name" required type="text" placeholder="जैसे: राहुल कुमार" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">मोहल्ला / पता *</label>
+          <input id="help-mohalla" required type="text" placeholder="जैसे: पश्चिम मोहल्ला, नगलिया गौरौला" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">समस्या का प्रकार</label>
+          <select id="help-type" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-purple-500">
+            <option value="बिजली">⚡ बिजली</option>
+            <option value="पानी">💧 पानी</option>
+            <option value="सड़क / सफाई">🛣️ सड़क / सफाई</option>
+            <option value="शिक्षा / स्कूल">🏫 शिक्षा / स्कूल</option>
+            <option value="अन्य सुझाव">💬 अन्य सुझाव</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">पूरी जानकारी लिखें *</label>
+          <textarea id="help-msg" required rows="3" placeholder="अपनी समस्या या सुझाव विस्तार से लिखें..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-500"></textarea>
+        </div>
+        <button id="help-submit-btn" type="submit" class="tap-scale w-full py-3 rounded-2xl text-xs font-black text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 shadow-lg">सूचना भेजें 🚀</button>
+      </form>
+
+      <div class="ios-card rounded-3xl p-4">
+        <h3 class="text-xs font-black text-slate-800 mb-2">आपकी भेजी गई हालिया रिपोर्ट्स</h3>
+        <div id="user-reports-list" class="space-y-2 text-xs text-slate-600"></div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB: SETTINGS (सेटिंग्स - 5th Icon) ==================== -->
+    <main id="tab-settings" class="tab-section px-4 pt-4 space-y-4">
+      <div class="ios-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl font-black shrink-0">👤</div>
+            <div class="min-w-0">
+              <h3 id="set-name" class="text-sm font-black text-slate-900 truncate">अकाउंट नहीं बना है</h3>
+              <p id="set-meta" class="text-[11px] text-slate-500 font-semibold truncate">माइंड गेम्स के लिए प्रोफ़ाइल बनाएँ</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="set-logged-in-actions" class="hidden grid grid-cols-2 gap-2">
+          <button onclick="openChangeProfileModal()" class="tap-scale py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-extrabold shadow">✏️ मेरी प्रोफ़ाइल बदलें</button>
+          <button onclick="logoutStudent()" class="tap-scale py-2.5 px-3 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-extrabold">🚪 लॉगआउट</button>
+        </div>
+
+        <div id="set-logged-out-actions" class="grid grid-cols-2 gap-2">
+          <button onclick="openAuthModal('register', false)" class="tap-scale py-2.5 px-3 rounded-xl bg-purple-600 text-white text-xs font-extrabold shadow">नया अकाउंट बनाएँ</button>
+          <button onclick="openAuthModal('login', false)" class="tap-scale py-2.5 px-3 rounded-xl bg-purple-50 text-purple-700 border border-purple-200 text-xs font-extrabold">लॉगिन करें</button>
+        </div>
+      </div>
+
+      <div class="ios-card rounded-3xl divide-y divide-slate-100 overflow-hidden">
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-extrabold text-slate-800">🔔 ग्राम सूचना अलर्ट</p>
+            <p class="text-[11px] text-slate-500">नई वीडियो व खबरों का अलर्ट</p>
+          </div>
+          <input id="toggle-notif" type="checkbox" checked class="w-5 h-5 accent-purple-600" />
+        </div>
+        <button onclick="replayIntroAnimation()" class="w-full p-4 flex items-center justify-between text-left hover:bg-purple-50/40">
+          <div>
+            <p class="text-xs font-extrabold text-slate-800">🌅 गाँव स्वागत एनीमेशन देखें</p>
+            <p class="text-[11px] text-slate-500">ऐप की ओपनिंग लोडिंग एनीमेशन दोबारा चलाएँ</p>
+          </div>
+          <i class="fa-solid fa-play text-purple-600 text-xs"></i>
+        </button>
+        <button onclick="shareApp()" class="w-full p-4 flex items-center justify-between text-left hover:bg-purple-50/40">
+          <div>
+            <p class="text-xs font-extrabold text-slate-800">📤 ऐप शेयर करें</p>
+            <p class="text-[11px] text-slate-500">गाँव के दोस्तों व परिवार को भेजें</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+        </button>
+        <button onclick="resetLocalData()" class="w-full p-4 flex items-center justify-between text-left hover:bg-rose-50/40">
+          <div>
+            <p class="text-xs font-extrabold text-rose-600">♻️ डिफ़ॉल्ट डेटा रीसेट करें</p>
+            <p class="text-[11px] text-slate-500">यदि कोई समस्या आए तो डेटा रीफ्रेश करें</p>
+          </div>
+          <i class="fa-solid fa-rotate-left text-rose-400 text-xs"></i>
+        </button>
+      </div>
+
+      <div class="text-center pt-2">
+        <button id="version-trigger" class="text-[11px] font-bold text-slate-400 py-2 px-4 rounded-xl select-none">
+          श्री विष्णु APP v8.0 • नगलिया गौरौला
+        </button>
+        <p class="text-[10px] text-slate-400">Made with ❤️ for Nagliya Gauraula</p>
+      </div>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION: संपर्क (1st Left) | गेम्स | BIG HOME (Middle) | मदद | सेटिंग्स ==================== -->
+    <nav class="glass-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 px-2 pt-2 pb-3">
+      <div class="grid grid-cols-5 gap-1 items-end">
+        <button data-tab="contacts" onclick="switchTab('contacts')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500">
+          <span class="nav-pill w-11 h-7 rounded-2xl flex items-center justify-center text-base"><i class="fa-solid fa-address-book"></i></span>
+          <span class="text-[10px] font-extrabold">संपर्क</span>
+        </button>
+        <button data-tab="games" onclick="switchTab('games')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500">
+          <span class="nav-pill w-11 h-7 rounded-2xl flex items-center justify-center text-base"><i class="fa-solid fa-gamepad"></i></span>
+          <span class="text-[10px] font-extrabold">गेम्स</span>
+        </button>
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn active flex flex-col items-center gap-0.5 text-slate-500">
+          <span class="home-center-btn w-14 h-14 -mt-7 rounded-full flex items-center justify-center text-white text-xl">
+            <i class="fa-solid fa-house"></i>
+          </span>
+          <span class="text-[10px] font-black">होम</span>
+        </button>
+        <button data-tab="help" onclick="switchTab('help')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500">
+          <span class="nav-pill w-11 h-7 rounded-2xl flex items-center justify-center text-base"><i class="fa-solid fa-headset"></i></span>
+          <span class="text-[10px] font-extrabold">मदद</span>
+        </button>
+        <button data-tab="settings" onclick="switchTab('settings')" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500">
+          <span class="nav-pill w-11 h-7 rounded-2xl flex items-center justify-center text-base"><i class="fa-solid fa-gear"></i></span>
+          <span class="text-[10px] font-extrabold">सेटिंग्स</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== FULLSCREEN PHOTO LIGHTBOX ==================== -->
+  <div id="lightbox-modal" onclick="closeMediaLightbox()" class="hidden fixed inset-0 z-[70] bg-black/92 backdrop-blur-sm flex items-center justify-center p-3">
+    <button onclick="closeMediaLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white text-lg font-black">✕</button>
+    <img id="lightbox-img" src="" alt="फोटो" class="max-w-full max-h-[88vh] rounded-2xl object-contain shadow-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <!-- ==================== FIRST-TIME STUDENT PROFILE / LOGIN MODAL ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[420px] rounded-3xl p-5 space-y-3.5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-purple-900">🎓 माइंड गेम प्रोफ़ाइल</h3>
+          <p class="text-[11px] text-slate-500">श्री विष्णु APP - नगलिया गौरौला</p>
+        </div>
+        <button id="auth-close-btn" onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-purple-50 p-1 rounded-2xl">
+        <button type="button" id="auth-tab-reg" onclick="setAuthMode('register')" class="py-2 rounded-xl text-xs font-black bg-purple-600 text-white shadow">नया अकाउंट</button>
+        <button type="button" id="auth-tab-log" onclick="setAuthMode('login')" class="py-2 rounded-xl text-xs font-black text-purple-800">पहले से अकाउंट (लॉगिन)</button>
+      </div>
+
+      <form id="register-form" class="space-y-2.5">
+        <p class="text-[11px] text-slate-600 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-snug">
+          ⚠️ <strong>ध्यान दें:</strong> कक्षा एक बार चुनने के बाद गेम्स में नहीं बदली जा सकेगी। बाद में बदलने के लिए सिर्फ़ <strong>सेटिंग्स → मेरी प्रोफ़ाइल बदलें</strong> का उपयोग करें।
+        </p>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">पूरा नाम *</label>
+          <input id="reg-name" required type="text" placeholder="जैसे: आर्यन वर्मा" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">यूनीक यूज़रनेम (Unique Username) *</label>
+          <input id="reg-user" required type="text" placeholder="जैसे: aryan_08 (बिना स्पेस के)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold lowercase outline-none focus:border-purple-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">यूनीक पासवर्ड (कम से कम 4 अक्षर/अंक) *</label>
+          <input id="reg-pass" required type="password" minlength="4" placeholder="अपना गुप्त यूनीक पासवर्ड बनाएँ" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">अपनी कक्षा चुनें (एक बार) *</label>
+          <select id="reg-class" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-purple-600">
+            <option value="कक्षा 1">कक्षा 1 (पहली)</option>
+            <option value="कक्षा 2">कक्षा 2 (दूसरी)</option>
+            <option value="कक्षा 3">कक्षा 3 (तीसरी)</option>
+            <option value="कक्षा 4">कक्षा 4 (चौथी)</option>
+            <option value="कक्षा 5">कक्षा 5 (पाँचवीं)</option>
+            <option value="कक्षा 6">कक्षा 6 (छठी)</option>
+            <option value="कक्षा 7">कक्षा 7 (सातवीं)</option>
+            <option value="कक्षा 8" selected>कक्षा 8 (आठवीं)</option>
+            <option value="कक्षा 9">कक्षा 9 (नौवीं)</option>
+            <option value="कक्षा 10">कक्षा 10 (दसवीं बोर्ड)</option>
+            <option value="कक्षा 11 (विज्ञान/गणित)">कक्षा 11 (विज्ञान/गणित)</option>
+            <option value="कक्षा 11 (कला/वाणिज्य)">कक्षा 11 (कला/वाणिज्य)</option>
+            <option value="कक्षा 12 (विज्ञान/गणित)">कक्षा 12 (विज्ञान/गणित)</option>
+            <option value="कक्षा 12 (कला/वाणिज्य)">कक्षा 12 (कला/वाणिज्य)</option>
+            <option value="कॉलेज / प्रतियोगी">कॉलेज / प्रतियोगी परीक्षा</option>
+          </select>
+        </div>
+        <p id="reg-err" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+        <button type="submit" class="tap-scale w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black shadow-md">प्रोफ़ाइल बनाएँ और शुरू करें 🚀</button>
+      </form>
+
+      <form id="login-form" class="hidden space-y-3">
+        <p class="text-[11px] text-slate-500">अपना पुराना यूज़रनेम और पासवर्ड डालें—आपका XP, कक्षा और रैंक वहीं से खुल जाएगा।</p>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">यूज़रनेम *</label>
+          <input id="log-user" required type="text" placeholder="जैसे: aryan_08" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold lowercase outline-none focus:border-purple-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">पासवर्ड *</label>
+          <input id="log-pass" required type="password" placeholder="अपना पासवर्ड डालें" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-600" />
+        </div>
+        <p id="log-err" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+        <button type="submit" class="tap-scale w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black shadow-md">लॉगिन करें 🔓</button>
+      </form>
+
+      <button id="auth-skip-btn" type="button" onclick="skipFirstOnboarding()" class="w-full text-[11px] font-bold text-slate-400 py-1">अभी छोड़ें, पहले खबरें देखें</button>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS -> CHANGE MY PROFILE MODAL ==================== -->
+  <div id="change-profile-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[420px] rounded-3xl p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-purple-900">✏️ मेरी प्रोफ़ाइल बदलें (Change My Profile)</h3>
+        <button onclick="closeChangeProfileModal()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+      </div>
+      <p class="text-[11px] text-slate-500">यहाँ से आप अपना नाम, कक्षा या पासवर्ड बदल सकते हैं। सुरक्षा के लिए अपना वर्तमान पासवर्ड ज़रूर डालें।</p>
+      <form id="change-profile-form" class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">यूज़रनेम (लॉगिन ID)</label>
+          <input id="cp-user" disabled type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-500" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">पूरा नाम *</label>
+          <input id="cp-name" required type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">कक्षा बदलें *</label>
+          <select id="cp-class" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-purple-600">
+            <option value="कक्षा 1">कक्षा 1 (पहली)</option>
+            <option value="कक्षा 2">कक्षा 2 (दूसरी)</option>
+            <option value="कक्षा 3">कक्षा 3 (तीसरी)</option>
+            <option value="कक्षा 4">कक्षा 4 (चौथी)</option>
+            <option value="कक्षा 5">कक्षा 5 (पाँचवीं)</option>
+            <option value="कक्षा 6">कक्षा 6 (छठी)</option>
+            <option value="कक्षा 7">कक्षा 7 (सातवीं)</option>
+            <option value="कक्षा 8">कक्षा 8 (आठवीं)</option>
+            <option value="कक्षा 9">कक्षा 9 (नौवीं)</option>
+            <option value="कक्षा 10">कक्षा 10 (दसवीं बोर्ड)</option>
+            <option value="कक्षा 11 (विज्ञान/गणित)">कक्षा 11 (विज्ञान/गणित)</option>
+            <option value="कक्षा 11 (कला/वाणिज्य)">कक्षा 11 (कला/वाणिज्य)</option>
+            <option value="कक्षा 12 (विज्ञान/गणित)">कक्षा 12 (विज्ञान/गणित)</option>
+            <option value="कक्षा 12 (कला/वाणिज्य)">कक्षा 12 (कला/वाणिज्य)</option>
+            <option value="कॉलेज / प्रतियोगी">कॉलेज / प्रतियोगी परीक्षा</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">वर्तमान पासवर्ड डालें (पुष्टि के लिए) *</label>
+          <input id="cp-old-pass" required type="password" placeholder="अपना मौजूदा पासवर्ड लिखें" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-600" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">नया पासवर्ड (बदलना चाहें तो ही लिखें)</label>
+          <input id="cp-new-pass" type="password" minlength="4" placeholder="वैकल्पिक (कम से कम 4 अक्षर)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold outline-none focus:border-purple-600" />
+        </div>
+        <p id="cp-err" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+        <button type="submit" class="tap-scale w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black shadow-md">बदलाव सेव करें ✅</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT DETAIL MODAL ==================== -->
+  <div id="contact-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end justify-center">
+    <div class="bg-white w-full max-w-[480px] rounded-t-[30px] p-5 max-h-[85vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span id="cm-cat" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700">सेवा</span>
+          <h3 id="cm-name" class="text-lg font-black text-slate-900 mt-1">नाम</h3>
+          <p id="cm-addr" class="text-xs text-slate-500 font-semibold mt-0.5">पता</p>
+        </div>
+        <button onclick="closeContactModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div id="cm-gallery-wrap" class="hidden">
+        <p class="text-xs font-extrabold text-slate-700 mb-2">📸 दुकान की तस्वीरें</p>
+        <div id="cm-shop-gallery" class="flex gap-2.5 overflow-x-auto snap-x no-scrollbar pb-1"></div>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-3 text-xs text-slate-700 space-y-1">
+        <p><strong>समय:</strong> <span id="cm-time">सुबह 8:00 - रात 8:00</span></p>
+        <p><strong>विवरण:</strong> <span id="cm-desc">-</span></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <a id="cm-call" href="#" class="tap-scale py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black text-center shadow-md"><i class="fa-solid fa-phone mr-1.5"></i>कॉल करें</a>
+        <a id="cm-wa" href="#" target="_blank" class="tap-scale py-3 rounded-2xl bg-emerald-500 text-white text-xs font-black text-center shadow-md"><i class="fa-brands fa-whatsapp mr-1.5"></i>WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GAME PLAY MODAL ==================== -->
+  <div id="game-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white w-full max-w-[440px] rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="purple-card px-4 py-3.5 text-white flex items-center justify-between">
+        <div>
+          <h3 id="gm-title" class="text-sm font-black">गेम</h3>
+          <p id="gm-subtitle" class="text-[10px] opacity-90">सही खेलें!</p>
+        </div>
+        <button onclick="closeGameModal()" class="w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button>
+      </div>
+      <div id="gm-body" class="p-4 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== SECRET ADMIN AUTH MODAL (SERVER ONE-TIME SETUP + 5-ATTEMPT PERMANENT IP LOCK) ==================== -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[360px] rounded-3xl p-5 space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 id="admin-modal-title" class="text-base font-black text-purple-900">🔐 एडमिन लॉगिन</h3>
+        <button type="button" onclick="closeAdminLogin()" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+      </div>
+
+      <p id="admin-loading-msg" class="hidden text-[11px] font-bold text-purple-700 bg-purple-50 border border-purple-100 px-3 py-3 rounded-xl text-center leading-snug">⏳ सर्वर से जुड़ रहे हैं... (Render फ्री प्लान पर पहली बार 30–50 सेकंड लग सकते हैं)</p>
+      <p id="admin-status-err" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-2.5 rounded-xl leading-snug"></p>
+
+      <!-- Mode A: One-Time Password Setup (shown only once when server has no admin password) -->
+      <form id="admin-setup-form" class="hidden space-y-2.5" autocomplete="off">
+        <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5 leading-snug">⚠️ <strong>ध्यान दें:</strong> पासवर्ड केवल <strong>एक बार</strong> सेट होगा। इसके बाद इसे बदला या रीसेट नहीं किया जा सकेगा — मजबूत पासवर्ड याद रखें!</p>
+        <input id="admin-new-pass" required type="password" minlength="4" autocomplete="new-password" placeholder="नया पासवर्ड बनाएँ (कम से कम 4 अक्षर)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-purple-600" />
+        <input id="admin-confirm-pass" required type="password" minlength="4" autocomplete="new-password" placeholder="पासवर्ड दोबारा लिखें..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-purple-600" />
+        <p id="admin-setup-err" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+        <button id="admin-setup-btn" type="submit" class="tap-scale w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black shadow-md">पासवर्ड लॉक करें और खोलें 🔒</button>
+      </form>
+
+      <!-- Mode B: Server-Verified Login (5 failed attempts = permanent IP ban) -->
+      <form id="admin-verify-form" class="hidden space-y-3" autocomplete="off">
+        <input id="admin-pass-input" required type="password" autocomplete="current-password" placeholder="एडमिन पासवर्ड डालें..." class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold outline-none focus:border-purple-600" />
+        <p id="admin-verify-err" class="hidden text-[11px] font-bold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl leading-snug"></p>
+        <button id="admin-verify-btn" type="submit" class="tap-scale w-full py-3 rounded-2xl bg-purple-600 text-white text-xs font-black shadow-md">एंटर करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SECRET ADMIN PANEL MODAL ==================== -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-end justify-center">
+    <div class="bg-[#f6f4fb] w-full max-w-[480px] rounded-t-[30px] h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="purple-card px-4 py-3.5 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black">👑 एडमिन कंट्रोल पैनल</h3>
+          <p class="text-[10px] opacity-90">श्री विष्णु APP • लाइव सर्वर कनेक्टेड</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="logoutAdmin()" class="px-2.5 py-1.5 rounded-xl bg-white/20 text-white text-[10px] font-black">लॉगआउट</button>
+          <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-white/20 text-white font-bold">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-1 bg-white p-2 border-b border-purple-100 shrink-0">
+        <button onclick="switchAdminTab('news')" id="adm-btn-news" class="adm-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-purple-600 text-white">खबर व मीडिया</button>
+        <button onclick="switchAdminTab('contacts')" id="adm-btn-contacts" class="adm-tab-btn py-2 rounded-xl text-[11px] font-extrabold text-slate-600">संपर्क</button>
+        <button onclick="switchAdminTab('reports')" id="adm-btn-reports" class="adm-tab-btn py-2 rounded-xl text-[11px] font-extrabold text-slate-600">रिपोर्ट्स</button>
+        <button onclick="switchAdminTab('users')" id="adm-btn-users" class="adm-tab-btn py-2 rounded-xl text-[11px] font-extrabold text-slate-600">छात्र</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-4">
+        <div id="adm-tab-news" class="space-y-4">
+          <!-- NEW: ENHANCED POST PUBLISHER (LOCAL VIDEO + MULTIPLE PHOTOS + LINK + REEL AUTOPLAY) -->
+          <div class="ios-card rounded-2xl p-3.5 space-y-2.5 border-2 border-purple-200">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-black text-purple-900">🎬 नई खबर / रील वीडियो / फोटो पोस्ट करें</h4>
+              <span class="text-[10px] font-extrabold bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">Insta/FB स्टाइल</span>
+            </div>
+
+            <input id="adm-post-title" type="text" placeholder="खबर या वीडियो का शीर्षक लिखें *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold outline-none focus:border-purple-600" />
+
+            <select id="adm-post-cat" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-bold outline-none focus:border-purple-600">
+              <option value="video">🎬 वीडियो / रील</option>
+              <option value="photo">🖼️ फोटो पोस्ट / स्लाइड</option>
+              <option value="notice">📢 सूचना</option>
+              <option value="agri">🌾 कृषि</option>
+            </select>
+
+            <!-- Direct File Upload Box: Phone Video + Multiple Photos -->
+            <div class="bg-purple-50/70 border border-purple-200/80 rounded-2xl p-3 space-y-2.5">
+              <p class="text-[11px] font-black text-purple-900">📁 फोन की गैलरी से फोटो / वीडियो चुनें:</p>
+              <p class="text-[10px] text-purple-800/90 leading-snug bg-white/70 rounded-xl px-2.5 py-1.5">🌐 <strong>फोटो (अधिकतम 4):</strong> कंप्रेस होकर सभी गाँव वालों को लाइव दिखेंगी।<br/>📱 <strong>गैलरी वीडियो:</strong> सिर्फ़ इसी फोन में सेव होगा; सबको दिखाने के लिए नीचे YouTube / MP4 लिंक डालें।</p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="tap-scale flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[11px] font-black shadow text-center cursor-pointer">
+                  <span>🎥 वीडियो चुनें</span>
+                  <input id="adm-post-video-file" type="file" accept="video/*" multiple class="hidden" />
+                </label>
+                <label class="tap-scale flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[11px] font-black shadow text-center cursor-pointer">
+                  <span>🖼️ फोटो चुनें</span>
+                  <input id="adm-post-photo-files" type="file" accept="image/*" multiple class="hidden" />
+                </label>
+              </div>
+
+              <!-- Live Preview Tray of Selected Photos & Videos -->
+              <div id="adm-media-preview-wrap" class="hidden space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] font-extrabold text-purple-800">
+                  <span id="adm-media-count">0 फ़ाइल चुनी गई (स्लाइड क्रम)</span>
+                  <button type="button" onclick="clearPendingPostMedia()" class="text-rose-600 underline">सब हटाएँ</button>
+                </div>
+                <div id="adm-media-preview" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+              </div>
+            </div>
+
+            <!-- Video Link (Inline YouTube / Direct MP4) -->
+            <div>
+              <label class="block text-[10px] font-extrabold text-slate-600 mb-1">🔗 या YouTube / MP4 वीडियो लिंक डालें (यहीं ऐप के अंदर चलेगा):</label>
+              <input id="adm-post-video" type="text" placeholder="https://youtube.com/... या direct .mp4 लिंक (वैकल्पिक)" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold outline-none focus:border-purple-600" />
+            </div>
+
+            <!-- Reel Autoplay Toggle -->
+            <label class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+              <input id="adm-post-autoplay" type="checkbox" checked class="w-4 h-4 accent-purple-600" />
+              <span class="text-[11px] font-extrabold text-slate-700">🎞️ वीडियो को रील (Reel) की तरह ऑटो-प्ले व लूप चलाएँ</span>
+            </label>
+
+            <textarea id="adm-post-desc" rows="2" placeholder="पूरी खबर या जानकारी लिखें (वीडियो/फोटो के नीचे दिखेगी) *" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold outline-none focus:border-purple-600"></textarea>
+
+            <button id="adm-publish-btn" onclick="addAdminPost()" class="tap-scale w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-black shadow-md">पोस्ट पब्लिश करें 🚀</button>
+          </div>
+
+          <!-- Existing Posts List -->
+          <div class="space-y-1.5">
+            <h4 class="text-xs font-black text-slate-700">📋 पब्लिश की गई खबरें</h4>
+            <div id="adm-posts-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Intro Village Loading Animation Settings -->
+          <div class="ios-card rounded-2xl p-3.5 space-y-2.5 border border-amber-200 bg-amber-50/30">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-black text-purple-900">🌅 ऐप ओपनिंग लोडिंग एनीमेशन</h4>
+              <label class="flex items-center gap-1.5 text-[10px] font-extrabold text-slate-700">
+                <input id="adm-intro-enabled" type="checkbox" checked class="w-4 h-4 accent-purple-600" />
+                <span>चालू</span>
+              </label>
+            </div>
+            <p class="text-[10px] text-slate-600 leading-snug">ऐप खोलते ही सिर्फ़ यही लोडिंग एनीमेशन चलेगी (ऊपर कोई एक्स्ट्रा टेक्स्ट या बटन नहीं होगा)। पूरा लोड होने के बाद ऐप अपने आप खुल जाएगा।</p>
+            <label class="tap-scale flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-purple-600 text-white text-[11px] font-black text-center cursor-pointer shadow">
+              <span>🎥 गैलरी से लोडिंग एनीमेशन वीडियो चुनें</span>
+              <input id="adm-intro-video-file" type="file" accept="video/*" class="hidden" />
+            </label>
+            <p id="adm-intro-status" class="text-[10px] font-bold text-purple-700"></p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="saveIntroSettings()" class="tap-scale py-2 rounded-xl bg-purple-600 text-white text-[11px] font-black">सेटिंग सेव करें</button>
+              <button type="button" onclick="previewIntroFromAdmin()" class="tap-scale py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-black">▶️ अभी चलाकर देखें</button>
+            </div>
+            <button type="button" onclick="clearCustomIntroMedia()" class="text-[10px] font-bold text-rose-600 underline">कस्टम अपलोड हटाएँ (फोल्डर का intro.mp4 उपयोग करें)</button>
+          </div>
+
+          <!-- Custom Header Banner Photo -->
+          <div class="ios-card rounded-2xl p-3.5 space-y-2.5">
+            <h4 class="text-xs font-black text-purple-900">🌅 हेडर बैनर फोटो बदलें (जैसे 109190.jpg)</h4>
+            <input id="adm-banner-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-purple-100 file:text-purple-700 file:font-bold" />
+            <button onclick="resetBannerPhoto()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold">डिफ़ॉल्ट सनराइज बैनर वापस लाएँ</button>
+          </div>
+
+          <!-- Weather, Mandi & Ad -->
+          <div class="ios-card rounded-2xl p-3.5 space-y-2">
+            <h4 class="text-xs font-black text-purple-900">🌤️ मौसम, मंडी भाव व विज्ञापन</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-temp" type="text" placeholder="मौसम (28°C)" class="px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+              <input id="adm-wheat" type="text" placeholder="गेहूँ भाव" class="px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            </div>
+            <input id="adm-paddy" type="text" placeholder="धान भाव" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <input id="adm-ad-title" type="text" placeholder="विज्ञापन शीर्षक" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <input id="adm-ad-desc" type="text" placeholder="विज्ञापन विवरण" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <input id="adm-ad-phone" type="text" placeholder="विज्ञापन फोन नंबर" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <button onclick="saveLiveWidgets()" class="tap-scale w-full py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">अपडेट सेव करें</button>
+          </div>
+
+          <!-- Permanent One-Time Lock Security Card -->
+          <div class="ios-card rounded-2xl p-3.5 space-y-2 border border-emerald-200 bg-emerald-50/40">
+            <h4 class="text-xs font-black text-emerald-900">🔒 एडमिन सुरक्षा लॉक सक्रिय</h4>
+            <ul class="text-[11px] text-slate-700 space-y-1 leading-snug list-disc pl-4">
+              <li>एडमिन पासवर्ड सर्वर पर <strong>एक बार सेट होकर स्थायी रूप से लॉक</strong> है — इसे बदला या रीसेट नहीं किया जा सकता।</li>
+              <li>लगातार <strong>5 बार गलत पासवर्ड</strong> डालने पर उस IP को स्थायी रूप से ब्लॉक कर दिया जाता है।</li>
+            </ul>
+            <button type="button" onclick="logoutAdmin()" class="tap-scale w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-black">🚪 एडमिन लॉगआउट</button>
+          </div>
+        </div>
+
+        <div id="adm-tab-contacts" class="hidden space-y-3">
+          <div class="ios-card rounded-2xl p-3.5 space-y-2">
+            <h4 class="text-xs font-black text-purple-900">➕ नया संपर्क / दुकान जोड़ें</h4>
+            <input id="adm-c-name" type="text" placeholder="दुकान / व्यक्ति का नाम" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="adm-c-cat" type="text" placeholder="श्रेणी (दुकान/डॉक्टर)" class="px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+              <input id="adm-c-phone" type="text" placeholder="फोन नंबर" class="px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            </div>
+            <input id="adm-c-addr" type="text" placeholder="पता / मोहल्ला" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <input id="adm-c-desc" type="text" placeholder="सेवा विवरण" class="w-full px-3 py-2 rounded-xl bg-slate-50 border text-xs font-semibold" />
+            <label class="block text-[11px] font-bold text-slate-600">दुकान की फोटो (वैकल्पिक):</label>
+            <input id="adm-c-photo" type="file" accept="image/*" multiple class="w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-purple-100 file:text-purple-700 file:font-bold" />
+            <button onclick="addAdminContact()" class="tap-scale w-full py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">संपर्क जोड़ें</button>
+          </div>
+          <div id="adm-contacts-list" class="space-y-2"></div>
+        </div>
+
+        <div id="adm-tab-reports" class="hidden space-y-2"></div>
+        <div id="adm-tab-users" class="hidden space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPLETE APP JAVASCRIPT ==================== -->
   <script>
-    // Render deploy hone ke baad apna asli URL yahan paste karna
-    const BACKEND_URL = "https://shri-vishnu-backend.onrender.com";
+    const STORAGE_KEY = 'shri_vishnu_nagliya_v30';
+    const API_BASE = 'https://shri-vishnu-backend.onrender.com';
+    const ADMIN_TOKEN_KEY = 'sv_admin_token';
+    const DEFAULT_POST_IDS = new Set(['p1', 'p2', 'p3']);
+    const DEFAULT_CONTACT_IDS = new Set(['c1', 'c2', 'c3', 'c4']);
 
-    document.getElementById("checkBtn").addEventListener("click", async () => {
-      const output = document.getElementById("output");
-      output.textContent = "Connecting to Render...";
+    let adminToken = '';
+    try { adminToken = sessionStorage.getItem(ADMIN_TOKEN_KEY) || ''; } catch (e) {}
+    let liveReportsCache = [];
+    let isLoadingReports = false;
+    let publicDataSynced = false;
+
+    function setAdminToken(token) {
+      adminToken = token || '';
       try {
-        const res = await fetch(`${BACKEND_URL}/health`);
-        const data = await res.json();
-        output.textContent = JSON.stringify(data, null, 2);
+        if (adminToken) sessionStorage.setItem(ADMIN_TOKEN_KEY, adminToken);
+        else sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+      } catch (e) {}
+    }
+
+    async function apiRequest(path, options = {}) {
+      const controller = new AbortController();
+      const timeoutMs = options.timeoutMs || 65000;
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const headers = { ...(options.headers || {}) };
+        if (options.body !== undefined) headers['Content-Type'] = 'application/json';
+        if (options.auth && adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+        const res = await fetch(API_BASE + path, {
+          method: options.method || 'GET',
+          headers,
+          body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+          signal: controller.signal
+        });
+        let data = {};
+        try { data = await res.json(); } catch (e) {}
+        if (options.auth && res.status === 401) {
+          setAdminToken('');
+          closeAdminPanel();
+          showToast('एडमिन सत्र समाप्त हो गया, दोबारा लॉगिन करें।', '🔒');
+        }
+        return { ok: res.ok, status: res.status, data };
       } catch (err) {
-        output.textContent = "Error: " + err.message;
+        const msg = err && err.name === 'AbortError'
+          ? 'सर्वर से जवाब आने में ज़्यादा समय लगा। 10–15 सेकंड बाद फिर प्रयास करें।'
+          : 'इंटरनेट या सर्वर से कनेक्शन नहीं हो पाया।';
+        return { ok: false, status: 0, data: { ok: false, error: msg } };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function safePhoneHref(raw) {
+      return String(raw || '').replace(/[^+0-9]/g, '');
+    }
+
+    function safeImageSrc(raw) {
+      const s = String(raw || '').trim();
+      if (s.startsWith('data:image/') || s.startsWith('https://') || s.startsWith('http://')) return s;
+      return '';
+    }
+
+    function compressImageToDataUrl(file, maxW = 900, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Image read failed'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image decode failed'));
+          img.onload = () => {
+            const scale = Math.min(1, maxW / (img.naturalWidth || maxW));
+            const w = Math.max(1, Math.round((img.naturalWidth || maxW) * scale));
+            const h = Math.max(1, Math.round((img.naturalHeight || maxW) * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadPublicData() {
+      const res = await apiRequest('/api/public', { timeoutMs: 65000 });
+      if (!res.ok || !res.data || !res.data.ok) return false;
+      publicDataSynced = true;
+      const d = res.data;
+
+      if (d.widgets) {
+        if (d.widgets.weather && typeof d.widgets.weather === 'object') {
+          state.weather = { ...state.weather, ...d.widgets.weather };
+        }
+        if (d.widgets.mandi && typeof d.widgets.mandi === 'object') {
+          state.mandi = { ...state.mandi, ...d.widgets.mandi };
+        }
+        if (d.widgets.ad && typeof d.widgets.ad === 'object') {
+          state.ad = { ...state.ad, ...d.widgets.ad };
+        }
+      }
+
+      if (Array.isArray(d.posts) && d.posts.length > 0) {
+        const likedMap = state.likedPosts || {};
+        const localOnlyPosts = (state.posts || []).filter(p => p.localOnly);
+        const serverPosts = d.posts.map(p => ({
+          ...p,
+          liked: !!likedMap[p.id],
+          likes: (typeof p.likes === 'number' ? p.likes : 0) + (likedMap[p.id] ? 1 : 0)
+        }));
+        state.posts = [...localOnlyPosts, ...serverPosts];
+      }
+
+      if (Array.isArray(d.contacts) && d.contacts.length > 0) {
+        state.contacts = d.contacts;
+      }
+
+      if (Array.isArray(d.leaderboard) && d.leaderboard.length > 0) {
+        state.serverLeaderboard = d.leaderboard;
+      }
+
+      saveState();
+      renderHeaderAndWidgets();
+      renderFeed();
+      renderContacts();
+      renderLeaderboard();
+      if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) {
+        renderAdminLists();
+      }
+      return true;
+    }
+
+    /* ==================== INDEXEDDB MEDIA STORE (LARGE VIDEOS & MULTIPLE PHOTOS) ==================== */
+    const MEDIA_DB_NAME = 'ShriVishnuMediaDB';
+    const MEDIA_STORE = 'files';
+    const mediaUrlCache = new Map();
+    let mediaDbPromise = null;
+
+    function openMediaDB() {
+      if (mediaDbPromise) return mediaDbPromise;
+      mediaDbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(MEDIA_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(MEDIA_STORE)) {
+            db.createObjectStore(MEDIA_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return mediaDbPromise;
+    }
+
+    async function saveMediaBlob(file) {
+      const db = await openMediaDB();
+      const id = 'med_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(MEDIA_STORE, 'readwrite');
+        tx.objectStore(MEDIA_STORE).put({ id, blob: file, type: file.type, name: file.name });
+        tx.oncomplete = () => {
+          mediaUrlCache.set(id, URL.createObjectURL(file));
+          resolve(id);
+        };
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getMediaUrl(id) {
+      if (mediaUrlCache.has(id)) return mediaUrlCache.get(id);
+      try {
+        const db = await openMediaDB();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(MEDIA_STORE, 'readonly');
+          const req = tx.objectStore(MEDIA_STORE).get(id);
+          req.onsuccess = () => {
+            if (req.result && req.result.blob) {
+              const url = URL.createObjectURL(req.result.blob);
+              mediaUrlCache.set(id, url);
+              resolve(url);
+            } else resolve('');
+          };
+          req.onerror = () => resolve('');
+        });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function deleteMediaBlob(id) {
+      if (mediaUrlCache.has(id)) {
+        try { URL.revokeObjectURL(mediaUrlCache.get(id)); } catch (e) {}
+        mediaUrlCache.delete(id);
+      }
+      try {
+        const db = await openMediaDB();
+        const tx = db.transaction(MEDIA_STORE, 'readwrite');
+        tx.objectStore(MEDIA_STORE).delete(id);
+      } catch (e) {}
+    }
+
+    /* ==================== APP STATE ==================== */
+    const DEFAULT_STATE = {
+      bannerImg: '',
+      likedPosts: {},
+      serverLeaderboard: [],
+      intro: {
+        enabled: true,
+        videoIdbV7: ''
+      },
+      weather: { temp: '28°C', loc: 'नगलिया गौरौला' },
+      mandi: { wheat: 'गेहूँ: ₹2150/qtl', paddy: 'धान: ₹1900/qtl' },
+      ad: {
+        title: 'श्री गणेश बीज एवं खाद भंडार, नगलिया गौरौला',
+        desc: 'उन्नत किस्म के बीज व कृषि दवाइयाँ उचित मूल्य पर उपलब्ध',
+        phone: '+919876543210'
+      },
+      posts: [
+        {
+          id: 'p1',
+          cat: 'video',
+          title: 'नगलिया गौरौला ग्राम विकास व स्वच्छता अभियान - विशेष वीडियो रिपोर्ट',
+          desc: 'गाँव की मुख्य सड़कों, स्कूल परिसर और मंदिर मार्ग पर विशेष स्वच्छता व सौंदर्यीकरण कार्य शुरू हो चुका है। एडमिन पैनल से अब आप फोन का वीडियो सीधे रील की तरह अपलोड कर सकते हैं।',
+          date: 'आज • सुबह 7:00',
+          videoUrl: '',
+          media: [],
+          reelAutoplay: true,
+          duration: '03:45',
+          likes: 42,
+          liked: false
+        },
+        {
+          id: 'p2',
+          cat: 'notice',
+          title: '📢 ग्राम पंचायत सूचना: राशन वितरण व आयुष्मान कार्ड कैंप',
+          desc: 'कल सुबह 10 बजे से दोपहर 3 बजे तक पंचायत भवन में आयुष्मान भारत कार्ड और ई-केवाईसी का निशुल्क कैंप लगेगा। आधार कार्ड साथ लाएँ।',
+          date: 'कल • शाम 5:30',
+          videoUrl: '',
+          media: [],
+          reelAutoplay: true,
+          likes: 27,
+          liked: false
+        },
+        {
+          id: 'p3',
+          cat: 'agri',
+          title: '🌾 पीएम किसान सम्मान निधि व नई फसल बीमा अपडेट',
+          desc: 'सभी किसान भाई अपनी ई-केवाईसी और बैंक डीबीटी स्टेटस जन सेवा केंद्र पर अवश्य जाँच करा लें ताकि अगली किस्त समय पर खाते में आ सके।',
+          date: '2 दिन पहले',
+          videoUrl: '',
+          media: [],
+          reelAutoplay: true,
+          likes: 19,
+          liked: false
+        }
+      ],
+      contacts: [
+        {
+          id: 'c1',
+          name: 'श्री गणेश बीज एवं खाद भंडार',
+          cat: 'कृषि दुकान',
+          phone: '+919876543210',
+          addr: 'मुख्य बाजार, नगलिया गौरौला',
+          time: 'सुबह 7:00 - रात 8:00',
+          desc: 'सभी प्रकार के प्रमाणित बीज, खाद और कीटनाशक दवाइयाँ उचित दाम पर।',
+          shopPhotos: []
+        },
+        {
+          id: 'c2',
+          name: 'डॉ. रामवीर शर्मा क्लिनिक',
+          cat: 'चिकित्सा / डॉक्टर',
+          phone: '+919811223344',
+          addr: 'मंदिर रोड, नगलिया गौरौला',
+          time: 'सुबह 8:00 - शाम 7:00',
+          desc: 'सामान्य चिकित्सा, बुखार, प्राथमिक उपचार व दवाई की सुविधा।',
+          shopPhotos: []
+        },
+        {
+          id: 'c3',
+          name: 'विष्णु जन सेवा केंद्र (CSC)',
+          cat: 'ऑनलाइन सेवा',
+          phone: '+919822334455',
+          addr: 'बस स्टैंड के पास, नगलिया गौरौला',
+          time: 'सुबह 9:00 - शाम 6:00',
+          desc: 'आधार प्रिंट, आय/जाति/निवास प्रमाण पत्र, बैंकिंग और फॉर्म ऑनलाइन।',
+          shopPhotos: []
+        },
+        {
+          id: 'c4',
+          name: 'ग्राम प्रधान कार्यालय',
+          cat: 'पंचायत सेवा',
+          phone: '+919833445566',
+          addr: 'पंचायत भवन, नगलिया गौरौला',
+          time: 'सुबह 10:00 - शाम 4:00',
+          desc: 'ग्राम विकास कार्य, जन्म-मृत्यु प्रमाण पत्र व सरकारी योजना सहायता।',
+          shopPhotos: []
+        }
+      ],
+      reports: [],
+      accounts: {},
+      currentUsername: null,
+      onboardingSeen: false,
+      leaderboard: [
+        { name: 'प्रियांशु यादव', username: 'priyanshu_10', cls: 'कक्षा 10', xp: 480 },
+        { name: 'कविता शर्मा', username: 'kavita_09', cls: 'कक्षा 9', xp: 390 },
+        { name: 'रोहित सिंह', username: 'rohit_08', cls: 'कक्षा 8', xp: 295 },
+        { name: 'स्नेहा वर्मा', username: 'sneha_07', cls: 'कक्षा 7', xp: 210 }
+      ]
+    };
+
+    let state = loadState();
+    let activeFilter = 'all';
+    let currentGameInterval = null;
+    let reelObserver = null;
+    let pendingPostMedia = []; // { kind: 'video'|'image', file: File, previewUrl: string }
+    let globalVideoMuted = false; // Default ON: shuruaat mein awaaz khuli rahegi (Instagram Reels jaisa global sync)
+    let audioBlockedByBrowser = false; // True only if browser blocks unmuted autoplay before first user tap
+    let isSyncingMute = false;
+    let activeVisibleVideo = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          likedPosts: parsed.likedPosts || {},
+          serverLeaderboard: Array.isArray(parsed.serverLeaderboard) ? parsed.serverLeaderboard : [],
+          intro: { ...DEFAULT_STATE.intro, ...(parsed.intro || {}) },
+          weather: { ...DEFAULT_STATE.weather, ...(parsed.weather || {}) },
+          mandi: { ...DEFAULT_STATE.mandi, ...(parsed.mandi || {}) },
+          ad: { ...DEFAULT_STATE.ad, ...(parsed.ad || {}) },
+          accounts: parsed.accounts || {}
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('⚠️ स्टोरेज भर गया है, छोटी फोटो चुनें।');
+      }
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUsername) return null;
+      return state.accounts[state.currentUsername] || null;
+    }
+
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.add('show');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.remove('show'), 2500);
+    }
+
+    function openMediaLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeMediaLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    /* ==================== CLASS LEVEL HELPER ==================== */
+    function getClassTier() {
+      const u = getCurrentUser();
+      const c = (u && u.cls) ? u.cls : 'कक्षा 8';
+      if (c === 'कक्षा 1' || c === 'कक्षा 2') return 'c1_2';
+      if (c === 'कक्षा 3' || c === 'कक्षा 4' || c === 'कक्षा 5') return 'c3_5';
+      if (c === 'कक्षा 6' || c === 'कक्षा 7' || c === 'कक्षा 8') return 'c6_8';
+      if (c === 'कक्षा 9' || c === 'कक्षा 10') return 'c9_10';
+      if (c.includes('कला/वाणिज्य')) return 'c11_12_arts';
+      return 'c11_12_sci';
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    function switchTab(tab) {
+      // Pause all playing feed videos when leaving home tab
+      if (tab !== 'home') {
+        document.querySelectorAll('.reel-video').forEach(v => { try { v.pause(); } catch (e) {} });
+      }
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      if (tab === 'games' && !getCurrentUser()) {
+        openAuthModal('register', false);
+      }
+      if (tab === 'home') {
+        setupReelAutoplayObserver();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==================== AUTH: FIRST-TIME REGISTER, UNIQUE USERNAME/PASSWORD, LOGIN ==================== */
+    function setAuthMode(mode) {
+      const isReg = mode === 'register';
+      document.getElementById('register-form').classList.toggle('hidden', !isReg);
+      document.getElementById('login-form').classList.toggle('hidden', isReg);
+      document.getElementById('auth-tab-reg').className = isReg ? 'py-2 rounded-xl text-xs font-black bg-purple-600 text-white shadow' : 'py-2 rounded-xl text-xs font-black text-purple-800';
+      document.getElementById('auth-tab-log').className = !isReg ? 'py-2 rounded-xl text-xs font-black bg-purple-600 text-white shadow' : 'py-2 rounded-xl text-xs font-black text-purple-800';
+      document.getElementById('reg-err').classList.add('hidden');
+      document.getElementById('log-err').classList.add('hidden');
+    }
+
+    function openAuthModal(mode = 'register', showSkip = false) {
+      setAuthMode(mode);
+      document.getElementById('auth-skip-btn').classList.toggle('hidden', !showSkip);
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+
+    function skipFirstOnboarding() {
+      state.onboardingSeen = true;
+      saveState();
+      closeAuthModal();
+    }
+
+    function normalizeUsername(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    }
+
+    document.getElementById('register-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const errBox = document.getElementById('reg-err');
+      errBox.classList.add('hidden');
+
+      const name = document.getElementById('reg-name').value.trim();
+      const username = normalizeUsername(document.getElementById('reg-user').value);
+      const pass = document.getElementById('reg-pass').value.trim();
+      const cls = document.getElementById('reg-class').value;
+
+      if (!name || name.length < 2) { errBox.textContent = 'कृपया अपना सही पूरा नाम लिखें।'; errBox.classList.remove('hidden'); return; }
+      if (!username || username.length < 3) { errBox.textContent = 'यूज़रनेम कम से कम 3 अक्षरों का होना चाहिए (सिर्फ़ a-z, 0-9 या _ )।'; errBox.classList.remove('hidden'); return; }
+      const reservedTaken = state.leaderboard.some(x => x.username.toLowerCase() === username);
+      if (state.accounts[username] || reservedTaken) { errBox.textContent = `यूज़रनेम "@${username}" पहले से लिया जा चुका है! कोई दूसरा यूनीक यूज़रनेम चुनें।`; errBox.classList.remove('hidden'); return; }
+      if (pass.length < 4) { errBox.textContent = 'पासवर्ड कम से कम 4 अक्षर/अंक का होना चाहिए।'; errBox.classList.remove('hidden'); return; }
+      if (pass.toLowerCase() === username) { errBox.textContent = 'पासवर्ड और यूज़रनेम एक जैसे नहीं होने चाहिए, अलग यूनीक पासवर्ड रखें।'; errBox.classList.remove('hidden'); return; }
+      const passTaken = Object.values(state.accounts).some(acc => acc.pass === pass);
+      if (passTaken) { errBox.textContent = 'यह पासवर्ड पहले से किसी अन्य अकाउंट में इस्तेमाल है, कृपया अपना अलग यूनीक पासवर्ड बनाएँ।'; errBox.classList.remove('hidden'); return; }
+
+      state.accounts[username] = { name, username, pass, cls, xp: 0, streak: 1, wins: 0, createdAt: new Date().toLocaleDateString('hi-IN') };
+      state.currentUsername = username;
+      state.onboardingSeen = true;
+      saveState();
+      e.target.reset();
+      closeAuthModal();
+      renderProfile();
+      showToast(`स्वागत है ${name}! @${username} (${cls}) तैयार है।`, '🎓');
+    });
+
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const errBox = document.getElementById('log-err');
+      errBox.classList.add('hidden');
+      const username = normalizeUsername(document.getElementById('log-user').value);
+      const pass = document.getElementById('log-pass').value.trim();
+      const acc = state.accounts[username];
+
+      if (!acc || acc.pass !== pass) { errBox.textContent = 'यूज़रनेम या पासवर्ड गलत है! कृपया दोबारा जाँचें।'; errBox.classList.remove('hidden'); return; }
+      state.currentUsername = username;
+      state.onboardingSeen = true;
+      saveState();
+      e.target.reset();
+      closeAuthModal();
+      renderProfile();
+      showToast(`वापसी पर स्वागत है ${acc.name}! आपका ${acc.xp} XP सुरक्षित है।`, '🔓');
+    });
+
+    function logoutStudent() {
+      if (!confirm('क्या आप अपने अकाउंट से लॉगआउट करना चाहते हैं? आप यूज़रनेम व पासवर्ड से दोबारा लॉगिन कर सकेंगे।')) return;
+      state.currentUsername = null;
+      saveState();
+      renderProfile();
+      showToast('आप लॉगआउट हो गए हैं।', '🚪');
+    }
+
+    /* ==================== SETTINGS -> CHANGE MY PROFILE ==================== */
+    function openChangeProfileModal() {
+      const u = getCurrentUser();
+      if (!u) { openAuthModal('register', false); return; }
+      document.getElementById('cp-user').value = '@' + u.username;
+      document.getElementById('cp-name').value = u.name;
+      document.getElementById('cp-class').value = u.cls;
+      document.getElementById('cp-old-pass').value = '';
+      document.getElementById('cp-new-pass').value = '';
+      document.getElementById('cp-err').classList.add('hidden');
+      document.getElementById('change-profile-modal').classList.remove('hidden');
+    }
+    function closeChangeProfileModal() { document.getElementById('change-profile-modal').classList.add('hidden'); }
+
+    document.getElementById('change-profile-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = getCurrentUser();
+      if (!u) return;
+      const errBox = document.getElementById('cp-err');
+      errBox.classList.add('hidden');
+
+      const oldPass = document.getElementById('cp-old-pass').value.trim();
+      const newPass = document.getElementById('cp-new-pass').value.trim();
+      const newName = document.getElementById('cp-name').value.trim();
+      const newCls = document.getElementById('cp-class').value;
+
+      if (oldPass !== u.pass) { errBox.textContent = 'वर्तमान पासवर्ड गलत है! बदलाव के लिए सही पासवर्ड डालें।'; errBox.classList.remove('hidden'); return; }
+      if (newPass) {
+        if (newPass.length < 4) { errBox.textContent = 'नया पासवर्ड कम से कम 4 अक्षर/अंक का होना चाहिए।'; errBox.classList.remove('hidden'); return; }
+        if (newPass.toLowerCase() === u.username) { errBox.textContent = 'नया पासवर्ड यूज़रनेम जैसा नहीं हो सकता।'; errBox.classList.remove('hidden'); return; }
+        if (Object.values(state.accounts).some(acc => acc.username !== u.username && acc.pass === newPass)) { errBox.textContent = 'यह नया पासवर्ड किसी और अकाउंट में इस्तेमाल है, दूसरा चुनें।'; errBox.classList.remove('hidden'); return; }
+        u.pass = newPass;
+      }
+      u.name = newName || u.name;
+      u.cls = newCls;
+      saveState();
+      renderProfile();
+      closeChangeProfileModal();
+      showToast(`प्रोफ़ाइल अपडेट! अब कक्षा "${u.cls}" सेट हो गई है।`, '✅');
+    });
+
+    /* ==================== BANNER & WIDGETS ==================== */
+    function renderHeaderAndWidgets() {
+      const customImg = document.getElementById('custom-banner-img');
+      const defSvg = document.getElementById('default-banner-svg');
+      const scrim = document.getElementById('banner-scrim');
+      const tHi = document.getElementById('header-title-hi');
+      const tEn = document.getElementById('header-title-en');
+
+      if (state.bannerImg) {
+        customImg.src = state.bannerImg;
+        customImg.classList.remove('hidden');
+        defSvg.classList.add('hidden');
+        scrim.classList.remove('hidden');
+        tHi.className = 'text-[28px] leading-tight font-black text-white banner-text-shadow-dark tracking-tight';
+        tEn.className = 'text-[11px] font-extrabold tracking-[0.22em] text-amber-200 banner-text-shadow-dark mt-0.5 uppercase';
+      } else {
+        customImg.classList.add('hidden');
+        defSvg.classList.remove('hidden');
+        scrim.classList.add('hidden');
+        tHi.className = 'text-[28px] leading-tight font-black text-[#2e1065] banner-text-shadow tracking-tight';
+        tEn.className = 'text-[11px] font-extrabold tracking-[0.22em] text-[#4c1d95] banner-text-shadow mt-0.5 uppercase';
+      }
+
+      document.getElementById('weather-temp').textContent = state.weather.temp;
+      document.getElementById('weather-loc').textContent = state.weather.loc;
+      document.getElementById('mandi-wheat').textContent = state.mandi.wheat;
+      document.getElementById('mandi-paddy').textContent = state.mandi.paddy;
+      document.getElementById('ad-title').textContent = state.ad.title;
+      document.getElementById('ad-desc').textContent = state.ad.desc;
+      document.getElementById('ad-call-btn').href = 'tel:' + safePhoneHref(state.ad.phone);
+    }
+
+    /* ==================== INLINE VIDEO / REEL AUTOPLAY + INSTA/FB CAROUSEL FEED ==================== */
+    function getYoutubeEmbed(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}?playsinline=1&rel=0&modestbranding=1` : null;
+    }
+
+    function getPostSlides(p) {
+      const slides = [];
+      if (Array.isArray(p.media) && p.media.length) {
+        p.media.forEach(m => slides.push(m));
+      }
+      // Backward compatibility if an older post only has videoUrl and no duplicate in media
+      if (p.videoUrl) {
+        const yt = getYoutubeEmbed(p.videoUrl);
+        const alreadyHasUrl = slides.some(s => s.src === p.videoUrl || (yt && s.src === yt));
+        if (!alreadyHasUrl) {
+          if (yt) slides.push({ kind: 'youtube', src: yt });
+          else slides.push({ kind: 'video', src: p.videoUrl });
+        }
+      }
+      return slides;
+    }
+
+    function getMutePillMarkup() {
+      if (globalVideoMuted) {
+        return {
+          html: '<i class="fa-solid fa-volume-xmark mr-1"></i>म्यूट',
+          cls: 'mute-pill tap-scale absolute top-3 left-3 z-20 bg-black/70 text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-full backdrop-blur-sm border border-white/25'
+        };
+      }
+      if (audioBlockedByBrowser) {
+        return {
+          html: '<i class="fa-solid fa-volume-low mr-1"></i>आवाज़ चालू करें',
+          cls: 'mute-pill tap-scale absolute top-3 left-3 z-20 bg-amber-500 text-slate-950 text-[10px] font-black px-2.5 py-1.5 rounded-full shadow-lg border border-white/40'
+        };
+      }
+      return {
+        html: '<i class="fa-solid fa-volume-high mr-1"></i>आवाज़ चालू',
+        cls: 'mute-pill tap-scale absolute top-3 left-3 z-20 bg-emerald-600/90 text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-full backdrop-blur-sm border border-white/30 shadow'
+      };
+    }
+
+    function syncAllVideosMuteState() {
+      isSyncingMute = true;
+      const effectiveMuted = globalVideoMuted || audioBlockedByBrowser;
+      document.querySelectorAll('.reel-video').forEach(v => {
+        try { v.muted = effectiveMuted; } catch (e) {}
+      });
+      const pill = getMutePillMarkup();
+      document.querySelectorAll('.mute-pill').forEach(btn => {
+        btn.innerHTML = pill.html;
+        btn.className = pill.cls;
+      });
+      setTimeout(() => { isSyncingMute = false; }, 30);
+    }
+
+    function playVideoWithGlobalSound(vid) {
+      if (!vid) return;
+      activeVisibleVideo = vid;
+      // Pause every other video so two reels never clash
+      document.querySelectorAll('.reel-video').forEach(other => {
+        if (other !== vid) {
+          try { other.pause(); } catch (e) {}
+        }
+      });
+
+      isSyncingMute = true;
+      vid.muted = globalVideoMuted;
+      setTimeout(() => { isSyncingMute = false; }, 30);
+
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (!globalVideoMuted && audioBlockedByBrowser) {
+            audioBlockedByBrowser = false;
+          }
+          syncAllVideosMuteState();
+        }).catch(() => {
+          // Browser blocked unmuted autoplay before first screen touch: play muted temporarily & unlock on first touch
+          if (!globalVideoMuted) {
+            audioBlockedByBrowser = true;
+            isSyncingMute = true;
+            vid.muted = true;
+            setTimeout(() => { isSyncingMute = false; }, 30);
+            vid.play().catch(() => {});
+            syncAllVideosMuteState();
+          }
+        });
+      }
+    }
+
+    function toggleGlobalVideoMute(vidId, e) {
+      if (e) e.stopPropagation();
+      const v = document.getElementById(vidId);
+      if (audioBlockedByBrowser && !globalVideoMuted) {
+        // User tapped to unlock initial browser-blocked audio -> keep sound ON globally
+        audioBlockedByBrowser = false;
+        globalVideoMuted = false;
+      } else {
+        globalVideoMuted = !globalVideoMuted;
+        audioBlockedByBrowser = false;
+      }
+      syncAllVideosMuteState();
+      if (v) {
+        if (!globalVideoMuted) {
+          playVideoWithGlobalSound(v);
+        } else if (v.dataset.autoplay === 'true' && v.paused) {
+          v.play().catch(() => {});
+        }
+      }
+      showToast(globalVideoMuted ? '🔇 सभी वीडियो की आवाज़ बंद हो गई' : '🔊 सभी वीडियो की आवाज़ चालू हो गई', globalVideoMuted ? '🔇' : '🔊');
+    }
+
+    function handleNativeVolumeChange(vid) {
+      if (isSyncingMute || !vid) return;
+      if (vid.muted !== globalVideoMuted) {
+        globalVideoMuted = vid.muted;
+        audioBlockedByBrowser = false;
+        syncAllVideosMuteState();
+      }
+    }
+
+    function handleNativeVideoPlay(vid) {
+      if (!vid) return;
+      activeVisibleVideo = vid;
+      // Pause all other videos & apply global mute setting
+      document.querySelectorAll('.reel-video').forEach(other => {
+        if (other !== vid) {
+          try { other.pause(); } catch (e) {}
+        }
+      });
+      if (!isSyncingMute) {
+        isSyncingMute = true;
+        vid.muted = globalVideoMuted || audioBlockedByBrowser;
+        setTimeout(() => { isSyncingMute = false; }, 30);
+      }
+    }
+
+    // Unlock audio automatically on the user's very first touch anywhere (if browser blocked initial unmuted autoplay)
+    function unlockAudioOnFirstGesture(e) {
+      if (e && e.target && e.target.closest && e.target.closest('.mute-pill')) return;
+      if (!globalVideoMuted && audioBlockedByBrowser) {
+        audioBlockedByBrowser = false;
+        syncAllVideosMuteState();
+        if (activeVisibleVideo) {
+          playVideoWithGlobalSound(activeVisibleVideo);
+        }
+      }
+    }
+    ['pointerdown', 'touchstart', 'click'].forEach(ev => {
+      document.addEventListener(ev, unlockAudioOnFirstGesture, { passive: true });
+    });
+
+    function scrollCarouselBy(postId, dir) {
+      const track = document.getElementById('track-' + postId);
+      if (!track) return;
+      const w = track.clientWidth || 360;
+      track.scrollBy({ left: dir * w, behavior: 'smooth' });
+    }
+
+    function handleCarouselScroll(postId, total) {
+      const track = document.getElementById('track-' + postId);
+      if (!track) return;
+      const w = track.clientWidth || 1;
+      const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+      const cnt = document.getElementById('cnt-' + postId);
+      if (cnt) cnt.textContent = `${idx + 1} / ${total}`;
+
+      const dotsWrap = document.getElementById('dots-' + postId);
+      if (dotsWrap) {
+        [...dotsWrap.children].forEach((dot, i) => {
+          dot.className = i === idx
+            ? 'w-4 h-1.5 rounded-full bg-white transition-all'
+            : 'w-1.5 h-1.5 rounded-full bg-white/50 transition-all';
+        });
+      }
+
+      // Pause videos on non-active slides and autoplay active slide with global sound setting
+      track.querySelectorAll('.carousel-slide').forEach((slide, i) => {
+        const vid = slide.querySelector('video.reel-video');
+        if (!vid) return;
+        if (i === idx && vid.dataset.autoplay === 'true') {
+          playVideoWithGlobalSound(vid);
+        } else if (i !== idx) {
+          try { vid.pause(); } catch (e) {}
+        }
+      });
+    }
+
+    function setupReelAutoplayObserver() {
+      if (reelObserver) reelObserver.disconnect();
+      if (!('IntersectionObserver' in window)) return;
+      reelObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const vid = entry.target;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            const slide = vid.closest('.carousel-slide');
+            const track = vid.closest('.carousel-track');
+            if (slide && track) {
+              const idx = Number(slide.dataset.slideIdx || 0);
+              const activeIdx = Math.round(track.scrollLeft / (track.clientWidth || 1));
+              if (idx !== activeIdx) return;
+            }
+            activeVisibleVideo = vid;
+            if (!introIsActive && vid.dataset.autoplay === 'true') {
+              playVideoWithGlobalSound(vid);
+            }
+          } else {
+            try { vid.pause(); } catch (e) {}
+            if (activeVisibleVideo === vid) activeVisibleVideo = null;
+          }
+        });
+      }, { threshold: [0.25, 0.6] });
+
+      document.querySelectorAll('.reel-video').forEach(v => reelObserver.observe(v));
+      syncAllVideosMuteState();
+    }
+
+    async function hydrateFeedMedia() {
+      const els = document.querySelectorAll('[data-idb-media]');
+      for (const el of els) {
+        const id = el.dataset.idbMedia;
+        const url = await getMediaUrl(id);
+        if (!url) continue;
+        if (el.tagName === 'VIDEO') {
+          if (el.src !== url) el.src = url;
+        } else if (el.tagName === 'IMG') {
+          if (el.src !== url) el.src = url;
+        }
+      }
+      setupReelAutoplayObserver();
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('news-feed');
+      const items = state.posts.filter(p => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'photo') {
+          const slides = getPostSlides(p);
+          return p.cat === 'photo' || slides.some(s => s.kind === 'image');
+        }
+        if (activeFilter === 'video') {
+          const slides = getPostSlides(p);
+          return p.cat === 'video' || slides.some(s => s.kind === 'video' || s.kind === 'youtube');
+        }
+        return p.cat === activeFilter;
+      });
+
+      if (!items.length) {
+        container.innerHTML = `<div class="ios-card rounded-3xl p-6 text-center text-xs font-bold text-slate-500">इस श्रेणी में अभी कोई पोस्ट नहीं है।</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(p => {
+        const badgeMap = {
+          video: { text: '🎬 वीडियो / रील', cls: 'bg-purple-100 text-purple-700' },
+          photo: { text: '🖼️ फोटो गैलरी', cls: 'bg-pink-100 text-pink-700' },
+          notice: { text: '📢 सूचना', cls: 'bg-rose-100 text-rose-700' },
+          agri: { text: '🌾 कृषि', cls: 'bg-emerald-100 text-emerald-700' }
+        };
+        const b = badgeMap[p.cat] || badgeMap.notice;
+        const slides = getPostSlides(p);
+        const isAuto = p.reelAutoplay !== false;
+        let topMediaHtml = '';
+
+        if (slides.length > 0) {
+          const slideHtml = slides.map((s, idx) => {
+            const vidId = `vid_${p.id}_${idx}`;
+            const muteId = `mute_${p.id}_${idx}`;
+            if (s.kind === 'youtube') {
+              return `
+                <div data-slide-idx="${idx}" class="carousel-slide w-full shrink-0 h-72 bg-slate-950 relative">
+                  <iframe src="${escapeHtml(s.src)}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+                </div>`;
+            }
+            if (s.kind === 'video') {
+              const isIdb = s.src.startsWith('idb:');
+              const mediaAttr = isIdb
+                ? `data-idb-media="${escapeHtml(s.src.slice(4))}"`
+                : `src="${escapeHtml(s.src)}"`;
+              const pill = getMutePillMarkup();
+              return `
+                <div data-slide-idx="${idx}" class="carousel-slide w-full shrink-0 h-80 bg-black relative flex items-center justify-center">
+                  <video id="${vidId}" ${mediaAttr} data-autoplay="${isAuto ? 'true' : 'false'}" onvolumechange="handleNativeVolumeChange(this)" onplay="handleNativeVideoPlay(this)" class="reel-video w-full h-full object-contain bg-black" controls playsinline webkit-playsinline ${isAuto ? 'loop' : ''} preload="metadata"></video>
+                  <button id="${muteId}" type="button" onclick="toggleGlobalVideoMute('${vidId}', event)" class="${pill.cls}">
+                    ${pill.html}
+                  </button>
+                  ${isAuto ? `<span class="absolute top-3 left-32 z-10 bg-gradient-to-r from-purple-600/90 to-fuchsia-600/90 text-white text-[9px] font-black px-2 py-1 rounded-full">REEL</span>` : ''}
+                </div>`;
+            }
+            // Image slide
+            const isIdbImg = s.src.startsWith('idb:');
+            const imgAttr = isIdbImg
+              ? `data-idb-media="${escapeHtml(s.src.slice(4))}" src=""`
+              : `src="${escapeHtml(s.src)}"`;
+            return `
+              <div data-slide-idx="${idx}" class="carousel-slide w-full shrink-0 h-80 bg-slate-950 relative flex items-center justify-center">
+                <img ${imgAttr} alt="${escapeHtml(p.title)}" onclick="openMediaLightbox(this.src)" class="w-full h-full object-cover cursor-pointer" loading="lazy" />
+              </div>`;
+          }).join('');
+
+          const multiOverlay = slides.length > 1 ? `
+            <span id="cnt-${p.id}" class="absolute top-3 right-3 z-20 bg-black/75 text-white text-[11px] font-black px-2.5 py-1 rounded-full backdrop-blur-sm shadow">1 / ${slides.length}</span>
+            <button type="button" onclick="scrollCarouselBy('${p.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/45 text-white text-sm font-black flex items-center justify-center backdrop-blur-sm">‹</button>
+            <button type="button" onclick="scrollCarouselBy('${p.id}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/45 text-white text-sm font-black flex items-center justify-center backdrop-blur-sm">›</button>
+            <div id="dots-${p.id}" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-full backdrop-blur-sm pointer-events-none">
+              ${slides.map((_, i) => `<span class="${i === 0 ? 'w-4 h-1.5 rounded-full bg-white' : 'w-1.5 h-1.5 rounded-full bg-white/50'} transition-all"></span>`).join('')}
+            </div>` : '';
+
+          topMediaHtml = `
+            <div class="relative w-full bg-slate-950 overflow-hidden">
+              <div id="track-${p.id}" onscroll="handleCarouselScroll('${p.id}', ${slides.length})" class="carousel-track flex overflow-x-auto no-scrollbar w-full">
+                ${slideHtml}
+              </div>
+              ${multiOverlay}
+            </div>`;
+        } else if (p.cat === 'video') {
+          topMediaHtml = `
+            <div onclick="showToast('🎬 एडमिन पैनल से गैलरी का वीडियो या लिंक अपलोड करें!', '🎬')" class="tap-scale w-full h-60 bg-gradient-to-br from-[#2e1065] via-[#6d28d9] to-[#f97316] relative flex flex-col items-center justify-center text-white p-5 text-center overflow-hidden">
+              <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(#fff 1px, transparent 1px);background-size:18px 18px;"></div>
+              <div class="w-16 h-16 rounded-full bg-white/25 backdrop-blur-md border-2 border-white/60 flex items-center justify-center text-2xl shadow-xl mb-3"><i class="fa-solid fa-play ml-1"></i></div>
+              <p class="text-xs font-extrabold tracking-wide bg-black/35 px-3 py-1 rounded-full">नगलिया गौरौला • रील / वीडियो</p>
+              ${p.duration ? `<span class="absolute bottom-3 right-3 bg-black/65 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg">${p.duration}</span>` : ''}
+            </div>`;
+        }
+
+        return `
+          <article class="ios-card rounded-3xl overflow-hidden">
+            ${topMediaHtml}
+            <div class="p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${b.cls}">${b.text}</span>
+                  ${slides.length > 1 ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">📸 ${slides.length} स्लाइड</span>` : ''}
+                </div>
+                <span class="text-[10px] font-bold text-slate-400">${escapeHtml(p.date || 'नया')}</span>
+              </div>
+              <h3 class="text-[15px] leading-snug font-black text-slate-900">${escapeHtml(p.title)}</h3>
+              <p class="text-xs leading-relaxed text-slate-600 font-medium">${escapeHtml(p.desc)}</p>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                <button onclick="toggleLike('${p.id}')" class="tap-scale flex items-center gap-1.5 text-xs font-extrabold ${p.liked ? 'text-rose-600' : 'text-slate-500'}">
+                  <i class="fa-${p.liked ? 'solid' : 'regular'} fa-heart"></i>
+                  <span>${p.likes || 0} पसंद</span>
+                </button>
+                <button onclick="sharePost('${p.id}')" class="tap-scale flex items-center gap-1.5 text-xs font-extrabold text-purple-700">
+                  <i class="fa-solid fa-share-nodes"></i>
+                  <span>शेयर करें</span>
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      hydrateFeedMedia();
+    }
+
+    function toggleLike(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes = Math.max(0, (p.likes || 0) + (p.liked ? 1 : -1));
+      if (!state.likedPosts) state.likedPosts = {};
+      if (p.liked) state.likedPosts[id] = true;
+      else delete state.likedPosts[id];
+      saveState(); renderFeed();
+    }
+
+    function sharePost(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      const text = `${p.title}\n\n${p.desc}\n— श्री विष्णु APP (नगलिया गौरौला)`;
+      if (navigator.share) navigator.share({ title: p.title, text }).catch(() => {});
+      else if (navigator.clipboard) { navigator.clipboard.writeText(text); showToast('खबर कॉपी हो गई!', '📤'); }
+    }
+
+    document.querySelectorAll('#feed-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('#feed-filters button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderFeed();
+      });
+    });
+
+    /* ==================== ADMIN PENDING MEDIA PICKER (PHOTOS + VIDEOS) ==================== */
+    function renderPendingMediaPreview() {
+      const wrap = document.getElementById('adm-media-preview-wrap');
+      const box = document.getElementById('adm-media-preview');
+      const cnt = document.getElementById('adm-media-count');
+      if (!pendingPostMedia.length) {
+        wrap.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      wrap.classList.remove('hidden');
+      cnt.textContent = `${pendingPostMedia.length} फ़ाइल चुनी गई (स्वाइप स्लाइड क्रम)`;
+      box.innerHTML = pendingPostMedia.map((m, idx) => `
+        <div class="relative shrink-0 w-20 h-20 rounded-xl overflow-hidden bg-slate-900 border-2 border-purple-300">
+          ${m.kind === 'video'
+            ? `<video src="${m.previewUrl}" muted class="w-full h-full object-cover"></video><span class="absolute bottom-1 left-1 bg-purple-600 text-white text-[9px] font-black px-1.5 rounded">🎥 ${idx + 1}</span>`
+            : `<img src="${m.previewUrl}" class="w-full h-full object-cover" /><span class="absolute bottom-1 left-1 bg-black/70 text-white text-[9px] font-black px-1.5 rounded">🖼️ ${idx + 1}</span>`
+          }
+          <button type="button" onclick="removePendingMedia(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-black flex items-center justify-center shadow">✕</button>
+        </div>`).join('');
+    }
+
+    function removePendingMedia(idx) {
+      const item = pendingPostMedia[idx];
+      if (item && item.previewUrl) { try { URL.revokeObjectURL(item.previewUrl); } catch (e) {} }
+      pendingPostMedia.splice(idx, 1);
+      renderPendingMediaPreview();
+    }
+
+    function clearPendingPostMedia() {
+      pendingPostMedia.forEach(m => { try { URL.revokeObjectURL(m.previewUrl); } catch (e) {} });
+      pendingPostMedia = [];
+      document.getElementById('adm-post-video-file').value = '';
+      document.getElementById('adm-post-photo-files').value = '';
+      renderPendingMediaPreview();
+    }
+
+    document.getElementById('adm-post-video-file').addEventListener('change', e => {
+      const files = [...(e.target.files || [])];
+      files.forEach(f => pendingPostMedia.push({ kind: 'video', file: f, previewUrl: URL.createObjectURL(f) }));
+      e.target.value = '';
+      renderPendingMediaPreview();
+    });
+
+    document.getElementById('adm-post-photo-files').addEventListener('change', e => {
+      const files = [...(e.target.files || [])];
+      files.forEach(f => pendingPostMedia.push({ kind: 'image', file: f, previewUrl: URL.createObjectURL(f) }));
+      e.target.value = '';
+      renderPendingMediaPreview();
+    });
+
+    /* ==================== CONTACTS ==================== */
+    function renderContacts() {
+      const q = (document.getElementById('contact-search').value || '').toLowerCase();
+      const list = state.contacts.filter(c =>
+        c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.addr.toLowerCase().includes(q)
+      );
+      const box = document.getElementById('contacts-list');
+      if (!list.length) {
+        box.innerHTML = `<div class="ios-card rounded-2xl p-5 text-center text-xs font-bold text-slate-500">कोई संपर्क नहीं मिला।</div>`;
+        return;
+      }
+      box.innerHTML = list.map(c => `
+        <div onclick="openContactModal('${c.id}')" class="ios-card tap-scale rounded-2xl p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-100 to-rose-100 text-purple-700 font-black flex items-center justify-center text-base shrink-0">${escapeHtml(c.name.charAt(0))}</div>
+            <div class="min-w-0">
+              <span class="text-[10px] font-extrabold text-purple-600">${escapeHtml(c.cat)}</span>
+              <h3 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(c.name)}</h3>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(c.addr)}</p>
+            </div>
+          </div>
+          <a href="tel:${safePhoneHref(c.phone)}" onclick="event.stopPropagation()" class="shrink-0 w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center shadow"><i class="fa-solid fa-phone text-xs"></i></a>
+        </div>`).join('');
+    }
+    document.getElementById('contact-search').addEventListener('input', renderContacts);
+
+    function openContactModal(id) {
+      const c = state.contacts.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('cm-cat').textContent = c.cat;
+      document.getElementById('cm-name').textContent = c.name;
+      document.getElementById('cm-addr').textContent = c.addr;
+      document.getElementById('cm-time').textContent = c.time || 'सुबह 8:00 - रात 8:00';
+      document.getElementById('cm-desc').textContent = c.desc || '-';
+      document.getElementById('cm-call').href = 'tel:' + safePhoneHref(c.phone);
+      document.getElementById('cm-wa').href = `https://wa.me/${(c.phone || '').replace(/[^0-9]/g, '')}`;
+      const pics = Array.isArray(c.shopPhotos) ? c.shopPhotos : [];
+      const wrap = document.getElementById('cm-gallery-wrap');
+      if (pics.length) {
+        wrap.classList.remove('hidden');
+        document.getElementById('cm-shop-gallery').innerHTML = pics.map(s => safeImageSrc(s)).filter(Boolean).map(s => `<img src="${escapeHtml(s)}" onclick="openMediaLightbox(this.src)" class="snap-center shrink-0 w-[85%] h-36 rounded-2xl object-cover border border-purple-100 shadow-sm cursor-pointer" />`).join('');
+      } else wrap.classList.add('hidden');
+      document.getElementById('contact-modal').classList.remove('hidden');
+    }
+    function closeContactModal() { document.getElementById('contact-modal').classList.add('hidden'); }
+
+    /* ==================== HELP REPORT FORM (LIVE FIREBASE SUBMIT) ==================== */
+    document.getElementById('help-report-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('help-submit-btn');
+      const payload = {
+        name: document.getElementById('help-name').value.trim(),
+        mohalla: document.getElementById('help-mohalla').value.trim(),
+        type: document.getElementById('help-type').value,
+        msg: document.getElementById('help-msg').value.trim()
+      };
+      if (!payload.name || !payload.msg) {
+        showToast('कृपया नाम और समस्या दोनों लिखें।', '⚠️');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'भेजा जा रहा है... ⏳';
+      const res = await apiRequest('/api/reports', { method: 'POST', body: payload });
+      btn.disabled = false;
+      btn.textContent = 'सूचना भेजें 🚀';
+      if (!res.ok || !res.data.ok) {
+        showToast(res.data.error || 'सूचना नहीं भेजी जा सकी, दोबारा प्रयास करें।', '⚠️');
+        return;
+      }
+      state.reports.unshift({
+        id: 'rep_' + Date.now(),
+        ...payload,
+        date: new Date().toLocaleDateString('hi-IN')
+      });
+      saveState(); e.target.reset(); renderUserReports();
+      showToast('आपकी सूचना सीधे एडमिन को भेज दी गई है!', '✅');
+    });
+
+    function renderUserReports() {
+      const box = document.getElementById('user-reports-list');
+      if (!state.reports.length) { box.innerHTML = `<p class="text-[11px] text-slate-400">अभी तक कोई रिपोर्ट नहीं भेजी गई है।</p>`; return; }
+      box.innerHTML = state.reports.slice(0, 5).map(r => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="flex items-center justify-between"><span class="font-extrabold text-purple-700">${escapeHtml(r.type)}</span><span class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</span></div>
+          <p class="text-slate-700 mt-0.5">${escapeHtml(r.msg)}</p>
+        </div>`).join('');
+    }
+
+    /* ==================== PROFILE RENDERING & LEADERBOARD ==================== */
+    function getRankName(xp) {
+      if (xp >= 500) return '👑 महा-ज्ञानी';
+      if (xp >= 300) return '🥇 गाँव चैंपियन';
+      if (xp >= 150) return '🥈 स्मार्ट लर्नर';
+      return '🥉 नया खिलाड़ी';
+    }
+
+    function renderProfile() {
+      const u = getCurrentUser();
+      const gate = document.getElementById('games-auth-gate');
+      const mainArea = document.getElementById('games-main-area');
+      const setLoggedIn = document.getElementById('set-logged-in-actions');
+      const setLoggedOut = document.getElementById('set-logged-out-actions');
+
+      if (!u) {
+        gate.classList.remove('hidden');
+        mainArea.classList.add('hidden');
+        setLoggedIn.classList.add('hidden');
+        setLoggedOut.classList.remove('hidden');
+        document.getElementById('set-name').textContent = 'लॉगिन नहीं है';
+        document.getElementById('set-meta').textContent = 'माइंड गेम्स के लिए अकाउंट बनाएँ या लॉगिन करें';
+        return;
+      }
+
+      gate.classList.add('hidden');
+      mainArea.classList.remove('hidden');
+      setLoggedIn.classList.remove('hidden');
+      setLoggedOut.classList.add('hidden');
+
+      document.getElementById('stu-name').textContent = u.name;
+      document.getElementById('stu-meta').textContent = `@${u.username}`;
+      document.getElementById('stu-class-lock').textContent = `🔒 ${u.cls}`;
+      document.getElementById('stu-rank-badge').textContent = getRankName(u.xp);
+      document.getElementById('stu-xp').textContent = u.xp;
+      document.getElementById('stu-streak').textContent = '🔥 ' + u.streak;
+      document.getElementById('stu-wins').textContent = u.wins;
+      document.getElementById('active-class-pill').textContent = u.cls;
+
+      document.getElementById('set-name').textContent = u.name;
+      document.getElementById('set-meta').textContent = `@${u.username} • ${u.cls} • ${u.xp} XP`;
+      renderLeaderboard();
+    }
+
+    function awardXP(points, won = true) {
+      const u = getCurrentUser();
+      if (!u) return;
+      u.xp += points;
+      if (won) u.wins += 1;
+      saveState();
+      renderProfile();
+      showToast(`+${points} XP मिले! पढ़ाई में शानदार प्रदर्शन 🎉`, '🏆');
+    }
+
+    function switchGameSubtab(view) {
+      const isList = view === 'list';
+      document.getElementById('games-list-view').classList.toggle('hidden', !isList);
+      document.getElementById('games-lb-view').classList.toggle('hidden', isList);
+      document.getElementById('subtab-games-btn').className = isList ? 'py-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow' : 'py-2 rounded-xl text-xs font-extrabold text-slate-600';
+      document.getElementById('subtab-lb-btn').className = !isList ? 'py-2 rounded-xl text-xs font-extrabold bg-purple-600 text-white shadow' : 'py-2 rounded-xl text-xs font-extrabold text-slate-600';
+    }
+
+    function renderLeaderboard() {
+      const u = getCurrentUser();
+      const registeredUsers = Object.values(state.accounts).map(a => ({
+        name: u && a.username === u.username ? a.name + ' (आप)' : a.name,
+        username: a.username,
+        cls: a.cls,
+        xp: a.xp,
+        isMe: !!(u && a.username === u.username)
+      }));
+      const regSet = new Set(registeredUsers.map(x => x.username));
+      const serverRows = (state.serverLeaderboard || []).filter(x => x && x.username && !regSet.has(x.username));
+      const serverSet = new Set(serverRows.map(x => x.username));
+      const defaults = state.leaderboard.filter(x => !regSet.has(x.username) && !serverSet.has(x.username));
+      const combined = [...serverRows, ...defaults, ...registeredUsers].sort((a, b) => (b.xp || 0) - (a.xp || 0));
+
+      const medals = ['🥇', '🥈', '🥉'];
+      document.getElementById('games-lb-view').innerHTML = combined.map((item, i) => `
+        <div class="ios-card rounded-2xl p-3.5 flex items-center justify-between ${item.isMe ? 'ring-2 ring-purple-500 bg-purple-50/40' : ''}">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-800 font-black flex items-center justify-center text-sm">${medals[i] || '#' + (i + 1)}</span>
+            <div>
+              <p class="text-xs font-black text-slate-900">${escapeHtml(item.name)}</p>
+              <p class="text-[10px] font-semibold text-slate-500">@${escapeHtml(item.username)} • ${escapeHtml(item.cls)}</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-purple-600 text-white text-xs font-black">${item.xp} XP</span>
+        </div>`).join('');
+    }
+
+    /* ==================== 11 GAMES: 5 STUDY (CLASS-WISE + XP) & 6 FUN (NO XP) ==================== */
+    const STUDY_GAMES = [
+      { id: 'math', name: 'गणित चैलेंज', desc: 'कक्षा के अनुसार गणित', icon: '📐', xp: '+25 XP', bg: 'from-purple-600 to-indigo-600' },
+      { id: 'gk', name: 'विषय व ज्ञान क्विज़', desc: 'विज्ञान, इतिहास, विषय', icon: '📚', xp: '+30 XP', bg: 'from-rose-500 to-orange-500' },
+      { id: 'seq', name: 'संख्या क्रम व तर्क', desc: 'कक्षा स्तर रीज़निंग', icon: '🔢', xp: '+20 XP', bg: 'from-blue-600 to-indigo-700' },
+      { id: 'tf', name: 'सही या गलत क्विज़', desc: 'पाठ्यक्रम तथ्य जाँच', icon: '✅', xp: '+20 XP', bg: 'from-cyan-500 to-blue-600' },
+      { id: 'scramble', name: 'शब्द व शब्दावली', desc: 'कक्षा के मुख्य शब्द', icon: '🔤', xp: '+20 XP', bg: 'from-amber-500 to-orange-600' }
+    ];
+
+    const FUN_GAMES = [
+      { id: 'ttt', name: 'ज़ीरो-काटा PRO AI', desc: 'अजेय Minimax AI', icon: '❌', badge: '🎉 सिर्फ़ फन', bg: 'from-purple-600 to-pink-600' },
+      { id: 'snake', name: 'स्नेक क्लासिक', desc: 'मनोरंजन के लिए', icon: '🐍', badge: '🎉 सिर्फ़ फन', bg: 'from-green-500 to-emerald-700' },
+      { id: 'memory', name: 'मेमोरी मैच', desc: 'कार्ड मिलाएँ', icon: '🃏', badge: '🎉 सिर्फ़ फन', bg: 'from-fuchsia-500 to-purple-600' },
+      { id: 'color', name: 'रंग पहचानो', desc: 'दिमाग़ की फुर्ती', icon: '🎨', badge: '🎉 सिर्फ़ फन', bg: 'from-pink-500 to-rose-600' },
+      { id: 'simon', name: 'पैटर्न मेमोरी', desc: 'लाइट क्रम याद रखें', icon: '💡', badge: '🎉 सिर्फ़ फन', bg: 'from-violet-600 to-purple-700' },
+      { id: 'react', name: 'तेज़ रिएक्शन', desc: 'स्पीड टेस्ट करें', icon: '⚡', badge: '🎉 सिर्फ़ फन', bg: 'from-emerald-500 to-teal-600' }
+    ];
+
+    function renderGamesGrid() {
+      document.getElementById('study-games-grid').innerHTML = STUDY_GAMES.map(g => `
+        <button onclick="openGame('${g.id}')" class="tap-scale rounded-3xl p-4 text-left text-white bg-gradient-to-br ${g.bg} shadow-md relative overflow-hidden">
+          <div class="text-2xl mb-1.5">${g.icon}</div>
+          <h3 class="text-xs font-black leading-snug">${g.name}</h3>
+          <p class="text-[10px] opacity-85 mt-0.5">${g.desc}</p>
+          <span class="inline-block mt-2 text-[10px] font-extrabold bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full">${g.xp}</span>
+        </button>`).join('');
+
+      document.getElementById('fun-games-grid').innerHTML = FUN_GAMES.map(g => `
+        <button onclick="openGame('${g.id}')" class="tap-scale rounded-3xl p-4 text-left text-white bg-gradient-to-br ${g.bg} shadow-md relative overflow-hidden">
+          <div class="text-2xl mb-1.5">${g.icon}</div>
+          <h3 class="text-xs font-black leading-snug">${g.name}</h3>
+          <p class="text-[10px] opacity-85 mt-0.5">${g.desc}</p>
+          <span class="inline-block mt-2 text-[10px] font-extrabold bg-white/25 text-white px-2 py-0.5 rounded-full">${g.badge}</span>
+        </button>`).join('');
+    }
+
+    function openGame(id) {
+      const u = getCurrentUser();
+      if (!u) { openAuthModal('register', false); return; }
+      clearInterval(currentGameInterval);
+      const all = [...STUDY_GAMES, ...FUN_GAMES];
+      const g = all.find(x => x.id === id);
+      const isStudy = STUDY_GAMES.some(x => x.id === id);
+      document.getElementById('gm-title').textContent = `${g.icon} ${g.name}`;
+      document.getElementById('gm-subtitle').textContent = isStudy
+        ? `📚 ${u.cls} स्तर • जीतें और ${g.xp} कमाएँ`
+        : `🎉 मनोरंजन गेम • इसमें कोई XP नहीं मिलेगा`;
+      document.getElementById('game-modal').classList.remove('hidden');
+      const body = document.getElementById('gm-body');
+
+      if (id === 'math') startMathGame(body);
+      else if (id === 'gk') startSubjectQuiz(body);
+      else if (id === 'seq') startSeqGame(body);
+      else if (id === 'tf') startTFGame(body);
+      else if (id === 'scramble') startScrambleGame(body);
+      else if (id === 'ttt') startTTTGame(body);
+      else if (id === 'snake') startSnakeGame(body);
+      else if (id === 'memory') startMemoryGame(body);
+      else if (id === 'color') startColorGame(body);
+      else if (id === 'simon') startSimonGame(body);
+      else if (id === 'react') startReactionGame(body);
+    }
+
+    function closeGameModal() {
+      clearInterval(currentGameInterval);
+      document.getElementById('game-modal').classList.add('hidden');
+    }
+
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+    /* ==================== STUDY GAME 1: CLASS-WISE MATH ==================== */
+    function generateMathQuestion(tier) {
+      if (tier === 'c1_2') {
+        const isAdd = Math.random() > 0.35;
+        const a = Math.floor(Math.random() * 9) + 1;
+        const b = Math.floor(Math.random() * 9) + 1;
+        const ans = isAdd ? a + b : Math.max(a, b) - Math.min(a, b);
+        const q = isAdd ? `${a} + ${b} = ?` : `${Math.max(a, b)} - ${Math.min(a, b)} = ?`;
+        const opts = new Set([String(ans)]);
+        while (opts.size < 4) opts.add(String(Math.max(0, ans + Math.floor(Math.random() * 7) - 3)));
+        return { q, opts: shuffle([...opts]), ans: String(ans) };
+      }
+      if (tier === 'c3_5') {
+        const r = Math.random();
+        if (r < 0.4) {
+          const a = Math.floor(Math.random() * 11) + 2;
+          const b = Math.floor(Math.random() * 9) + 2;
+          const ans = a * b;
+          const opts = new Set([String(ans), String(ans + a), String(ans - b), String(ans + 2)]);
+          while (opts.size < 4) opts.add(String(ans + Math.floor(Math.random() * 10) + 1));
+          return { q: `${a} × ${b} = ?`, opts: shuffle([...opts]), ans: String(ans) };
+        } else if (r < 0.7) {
+          const b = Math.floor(Math.random() * 8) + 2;
+          const ans = Math.floor(Math.random() * 10) + 2;
+          const a = b * ans;
+          const opts = new Set([String(ans), String(ans + 1), String(ans + 2), String(Math.max(1, ans - 1))]);
+          return { q: `${a} ÷ ${b} = ?`, opts: shuffle([...opts]), ans: String(ans) };
+        } else {
+          const a = Math.floor(Math.random() * 55) + 15;
+          const b = Math.floor(Math.random() * 35) + 12;
+          const ans = a + b;
+          const opts = new Set([String(ans), String(ans + 10), String(ans - 10), String(ans + 2)]);
+          return { q: `${a} + ${b} = ?`, opts: shuffle([...opts]), ans: String(ans) };
+        }
+      }
+      if (tier === 'c6_8') {
+        const pool = [
+          () => { const n = Math.floor(Math.random() * 12) + 4; const ans = n * n; return { q: `${n}² (वर्ग) कितना होगा?`, opts: shuffle([String(ans), String(ans + n), String(ans - n), String(n * 2)]), ans: String(ans) }; },
+          () => { const x = Math.floor(Math.random() * 9) + 2; const a = Math.floor(Math.random() * 4) + 2; const b = Math.floor(Math.random() * 10) + 3; const c = a * x + b; return { q: `यदि ${a}x + ${b} = ${c}, तो x = ?`, opts: shuffle([String(x), String(x + 1), String(x + 2), String(Math.max(1, x - 1))]), ans: String(x) }; },
+          () => { const pct = [10, 20, 25, 50][Math.floor(Math.random() * 4)]; const base = [80, 120, 200, 400][Math.floor(Math.random() * 4)]; const ans = (pct * base) / 100; return { q: `${base} का ${pct}% कितना होगा?`, opts: shuffle([String(ans), String(ans + 10), String(ans + 20), String(Math.max(5, ans - 10))]), ans: String(ans) }; },
+          () => { const l = Math.floor(Math.random() * 10) + 4; const w = Math.floor(Math.random() * 7) + 3; const ans = 2 * (l + w); return { q: `आयत (लंबाई ${l}cm, चौड़ाई ${w}cm) का परिमाप?`, opts: shuffle([`${ans} cm`, `${l * w} cm`, `${l + w} cm`, `${ans + 4} cm`]), ans: `${ans} cm` }; }
+        ];
+        return pool[Math.floor(Math.random() * pool.length)]();
+      }
+      if (tier === 'c9_10') {
+        const bank = [
+          { q: 'sin 30° का मान कितना होता है?', opts: ['1/2', '√3/2', '1', '0'], ans: '1/2' },
+          { q: 'tan 45° का मान क्या है?', opts: ['1', '0', '√3', '1/√3'], ans: '1' },
+          { q: 'cos 60° का मान कितना होता है?', opts: ['1/2', '√3/2', '1/√2', '0'], ans: '1/2' },
+          { q: 'sin²θ + cos²θ = ?', opts: ['1', '0', '2', 'tan²θ'], ans: '1' },
+          { q: 'समकोण त्रिभुज की भुजाएँ 6 cm और 8 cm हैं, कर्ण (Hypotenuse) कितना होगा?', opts: ['10 cm', '12 cm', '14 cm', '9 cm'], ans: '10 cm' },
+          { q: 'द्विघात समीकरण x² - 5x + 6 = 0 के मूल (roots) हैं:', opts: ['2, 3', '-2, -3', '1, 6', '2, -3'], ans: '2, 3' },
+          { q: 'वृत्त (Circle) के क्षेत्रफल का सूत्र क्या है?', opts: ['πr²', '2πr', 'πd', '2πr²'], ans: 'πr²' },
+          { q: 'sin 45° का मान क्या होता है?', opts: ['1/√2', '1/2', '√3/2', '1'], ans: '1/√2' },
+          { q: 'समान्तर श्रेणी (AP) 3, 7, 11, ... का 10वाँ पद क्या है?', opts: ['39', '43', '35', '40'], ans: '39' }
+        ];
+        const pick = bank[Math.floor(Math.random() * bank.length)];
+        return { q: pick.q, opts: shuffle(pick.opts), ans: pick.ans };
+      }
+      if (tier === 'c11_12_arts') {
+        const bank = [
+          { q: 'लाभ-हानि: ₹500 की वस्तु ₹600 में बेचने पर लाभ प्रतिशत?', opts: ['20%', '15%', '25%', '10%'], ans: '20%' },
+          { q: 'माध्य (Mean): 10, 20, 30, 40, 50 का औसत क्या होगा?', opts: ['30', '25', '35', '40'], ans: '30' },
+          { q: 'लेखांकन समीकरण (Accounting Equation) क्या है?', opts: ['संपत्ति = दायित्व + पूँजी', 'पूँजी = संपत्ति + दायित्व', 'लाभ = बिक्री + लागत', 'दायित्व = संपत्ति + पूँजी'], ans: 'संपत्ति = दायित्व + पूँजी' },
+          { q: 'यदि ₹1000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?', opts: ['₹200', '₹100', '₹210', '₹150'], ans: '₹200' },
+          { q: '3, 5, 7, 7, 9 का बहुलक (Mode) क्या है?', opts: ['7', '5', '6.2', '9'], ans: '7' },
+          { q: 'माँग का नियम (Law of Demand): कीमत बढ़ने पर माँग सामान्यतः:', opts: ['घटती है', 'बढ़ती है', 'स्थिर रहती है', 'दोगुनी होती है'], ans: 'घटती है' }
+        ];
+        const pick = bank[Math.floor(Math.random() * bank.length)];
+        return { q: pick.q, opts: shuffle(pick.opts), ans: pick.ans };
+      }
+      const bank = [
+        { q: 'tan 60° का मान क्या होता है?', opts: ['√3', '1/√3', '1', '2'], ans: '√3' },
+        { q: 'sec²θ − tan²θ का मान हमेशा होता है:', opts: ['1', '0', '-1', 'sin²θ'], ans: '1' },
+        { q: 'd/dx (sin x) = ?', opts: ['cos x', '-cos x', 'tan x', '-sin x'], ans: 'cos x' },
+        { q: 'd/dx (tan x) = ?', opts: ['sec²x', 'cot x', 'sec x tan x', '-cosec²x'], ans: 'sec²x' },
+        { q: 'd/dx (x⁴) = ?', opts: ['4x³', 'x³', '4x⁴', '3x⁴'], ans: '4x³' },
+        { q: 'sin 2θ का सही त्रिकोणमितीय सूत्र क्या है?', opts: ['2 sinθ cosθ', 'cos²θ - sin²θ', 'sinθ + cosθ', '2 cos²θ'], ans: '2 sinθ cosθ' },
+        { q: 'cos(π/3) का मान कितना होता है?', opts: ['1/2', '√3/2', '0', '1/√2'], ans: '1/2' },
+        { q: 'सम्मिश्र संख्या (Complex Number) में i² का मान:', opts: ['-1', '1', '0', 'i'], ans: '-1' },
+        { q: '∫ cos x dx = ?', opts: ['sin x + C', '-sin x + C', 'tan x + C', 'cos x + C'], ans: 'sin x + C' },
+        { q: 'log₁₀(1000) का मान कितना होता है?', opts: ['3', '2', '10', '100'], ans: '3' },
+        { q: '⁵C₂ (Combination) का मान क्या है?', opts: ['10', '20', '5', '15'], ans: '10' },
+        { q: 'd/dx (ln x) का अवकलन क्या है?', opts: ['1/x', 'x', 'eˣ', '1/x²'], ans: '1/x' }
+      ];
+      const pick = bank[Math.floor(Math.random() * bank.length)];
+      return { q: pick.q, opts: shuffle(pick.opts), ans: pick.ans };
+    }
+
+    function startMathGame(body) {
+      const u = getCurrentUser();
+      const tier = getClassTier();
+      let qNum = 0, score = 0;
+      const used = new Set();
+      function next() {
+        if (qNum >= 5) {
+          const passed = score >= 3;
+          body.innerHTML = `<div class="text-center py-5 space-y-3"><div class="text-4xl">${passed ? '🏆' : '📖'}</div><h4 class="text-lg font-black">स्कोर: ${score} / 5</h4><p class="text-xs font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}">${passed ? 'बधाई हो! +25 XP आपके खाते में जुड़ गए।' : 'XP पाने के लिए कम से कम 3 सही उत्तर दें!'}</p><button onclick="openGame('math')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`;
+          if (passed) awardXP(25);
+          return;
+        }
+        let item = generateMathQuestion(tier);
+        for (let tries = 0; tries < 6 && used.has(item.q); tries++) item = generateMathQuestion(tier);
+        used.add(item.q);
+        body.innerHTML = `<div class="text-center space-y-4"><div class="flex justify-between text-[11px] font-extrabold text-slate-500"><span>${escapeHtml(u.cls)}</span><span>सवाल ${qNum + 1}/5 • स्कोर: ${score}</span></div><div class="text-lg font-black text-purple-900 py-5 px-3 bg-purple-50 rounded-2xl">${escapeHtml(item.q)}</div><div class="grid grid-cols-2 gap-2.5">${item.opts.map(v => `<button class="math-opt tap-scale py-3.5 px-2 rounded-2xl bg-slate-100 font-black text-sm text-slate-800" data-v="${escapeHtml(v)}">${escapeHtml(v)}</button>`).join('')}</div></div>`;
+        body.querySelectorAll('.math-opt').forEach(btn => btn.onclick = () => {
+          if (btn.dataset.v === item.ans) score++; else showToast(`सही उत्तर था: ${item.ans}`, '💡');
+          qNum++; next();
+        });
+      }
+      next();
+    }
+
+    /* ==================== STUDY GAME 2: CLASS-WISE SUBJECT & GK QUIZ ==================== */
+    const SUBJECT_BANKS = {
+      c1_2: [
+        { q: 'सूरज किस दिशा से निकलता है?', o: ['पूर्व', 'पश्चिम', 'उत्तर', 'दक्षिण'], a: 0 },
+        { q: 'सप्ताह में कितने दिन होते हैं?', o: ['5', '6', '7', '8'], a: 2 },
+        { q: 'भारत का राष्ट्रीय पक्षी कौन है?', o: ['कबूतर', 'मोर', 'कौआ', 'बत्तख'], a: 1 },
+        { q: 'पेड़ की पत्तियों का रंग ज़्यादातर कैसा होता है?', o: ['हरा', 'नीला', 'काला', 'सफ़ेद'], a: 0 },
+        { q: 'गाय हमें क्या देती है?', o: ['दूध', 'शहद', 'ऊन', 'अंडा'], a: 0 },
+        { q: 'हमारे तिरंगे में कितने रंग की पट्टियाँ होती हैं?', o: ['2', '3', '4', '5'], a: 1 }
+      ],
+      c3_5: [
+        { q: 'उत्तर प्रदेश की राजधानी क्या है?', o: ['लखनऊ', 'कानपुर', 'आगरा', 'वाराणसी'], a: 0 },
+        { q: 'पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?', o: ['श्वसन', 'प्रकाश संश्लेषण', 'पाचन', 'वाष्पन'], a: 1 },
+        { q: 'सौरमंडल का सबसे बड़ा ग्रह कौन सा है?', o: ['पृथ्वी', 'मंगल', 'बृहस्पति', 'शुक्र'], a: 2 },
+        { q: 'भारत की सबसे लंबी नदी कौन सी है?', o: ['यमुना', 'गंगा', 'नर्मदा', 'ताप्ती'], a: 1 },
+        { q: '1 किलोग्राम में कितने ग्राम होते हैं?', o: ['100', '500', '1000', '2000'], a: 2 },
+        { q: 'जल का रासायनिक सूत्र क्या है?', o: ['H2O', 'CO2', 'O2', 'NaCl'], a: 0 }
+      ],
+      c6_8: [
+        { q: 'कोशिका का "पावर हाउस" किसे कहा जाता है?', o: ['माइटोकॉन्ड्रिया', 'राइबोसोम', 'केंद्रक', 'लाइसोसोम'], a: 0 },
+        { q: 'भारत के संविधान के जनक किसे कहा जाता है?', o: ['डॉ. बी.आर. अंबेडकर', 'महात्मा गांधी', 'सरदार पटेल', 'सुभाष चंद्र बोस'], a: 0 },
+        { q: 'वायुमंडल में सबसे अधिक कौन सी गैस पाई जाती है?', o: ['ऑक्सीजन', 'नाइट्रोजन', 'कार्बन डाइऑक्साइड', 'आर्गन'], a: 1 },
+        { q: 'बल (Force) का SI मात्रक क्या है?', o: ['जूल', 'न्यूटन', 'वाट', 'पास्कल'], a: 1 },
+        { q: '1857 की क्रांति की शुरुआत कहाँ से हुई थी?', o: ['मेरठ', 'जयपुर', 'पटना', 'भोपाल'], a: 0 },
+        { q: 'नींबू में कौन सा अम्ल (Acid) पाया जाता है?', o: ['सिट्रिक अम्ल', 'सल्फ्यूरिक अम्ल', 'नाइट्रिक अम्ल', 'हाइड्रोक्लोरिक अम्ल'], a: 0 }
+      ],
+      c9_10: [
+        { q: 'ओम का नियम (Ohm\'s Law) क्या दर्शाता है?', o: ['V = I × R', 'F = m × a', 'P = V / I', 'E = mc²'], a: 0 },
+        { q: 'शुद्ध जल का pH मान कितना होता है?', o: ['7', '5', '9', '1'], a: 0 },
+        { q: 'मनुष्य के हृदय में कितने कक्ष (Chambers) होते हैं?', o: ['2', '3', '4', '5'], a: 2 },
+        { q: 'धोने के सोडे (Washing Soda) का रासायनिक सूत्र है:', o: ['Na₂CO₃·10H₂O', 'NaHCO₃', 'NaCl', 'CaOCl₂'], a: 0 },
+        { q: 'अवतल दर्पण (Concave Mirror) का उपयोग कहाँ होता है?', o: ['वाहनों की हेडलाइट में', 'साइड व्यू मिरर में', 'सड़क के मोड़ पर', 'चश्मे में'], a: 0 },
+        { q: 'न्यूटन का द्वितीय गति नियम कौन सा सूत्र देता है?', o: ['F = ma', 'v = u + at', 's = ut + ½at²', 'p = mv'], a: 0 }
+      ],
+      c11_12_sci: [
+        { q: 'पृथ्वी से पलायन वेग (Escape Velocity) का मान कितना है?', o: ['11.2 km/s', '9.8 km/s', '7.9 km/s', '15.4 km/s'], a: 0 },
+        { q: 'मीथेन (CH₄) में कार्बन का संकरण (Hybridization) क्या है?', o: ['sp³', 'sp²', 'sp', 'dsp²'], a: 0 },
+        { q: 'किरचॉफ का धारा नियम (KCL) किस संरक्षण पर आधारित है?', o: ['आवेश संरक्षण', 'ऊर्जा संरक्षण', 'संवेग संरक्षण', 'द्रव्यमान संरक्षण'], a: 0 },
+        { q: 'आवोगाद्रो संख्या (Avogadro Number) का मान होता है:', o: ['6.022 × 10²³', '3.0 × 10⁸', '9.1 × 10⁻³¹', '1.6 × 10⁻¹⁹'], a: 0 },
+        { q: 'प्रकाश विद्युत प्रभाव (Photoelectric Effect) की व्याख्या किसने की?', o: ['अल्बर्ट आइंस्टीन', 'न्यूटन', 'फैराडे', 'मैक्सवेल'], a: 0 },
+        { q: 'लेंस की क्षमता (Power) का SI मात्रक क्या है?', o: ['डायोप्टर (D)', 'मीटर', 'हर्ट्ज़', 'वेबर'], a: 0 }
+      ],
+      c11_12_arts: [
+        { q: 'भारतीय संविधान के किस अनुच्छेद को "संविधान की आत्मा" कहा गया?', o: ['अनुच्छेद 32', 'अनुच्छेद 14', 'अनुच्छेद 21', 'अनुच्छेद 370'], a: 0 },
+        { q: 'भारत में मौद्रिक नीति (Monetary Policy) कौन तय करता है?', o: ['भारतीय रिज़र्व बैंक (RBI)', 'सेबी (SEBI)', 'नीति आयोग', 'संसद'], a: 0 },
+        { q: 'सिंधु घाटी सभ्यता का प्रमुख बंदरगाह (Dockyard) कहाँ था?', o: ['लोथल', 'हड़प्पा', 'कालीबंगा', 'राखीगढ़ी'], a: 0 },
+        { q: 'GDP का पूरा नाम क्या है?', o: ['सकल घरेलू उत्पाद', 'शुद्ध राष्ट्रीय आय', 'सामान्य विकास योजना', 'कुल व्यापार दर'], a: 0 },
+        { q: 'अर्थशास्त्र के जनक (Father of Economics) किसे कहा जाता है?', o: ['एडम स्मिथ', 'कार्ल मार्क्स', 'कीन्स', 'चाणक्य'], a: 0 },
+        { q: 'दोहरा लेखा प्रणाली (Double Entry System) के जनक कौन हैं?', o: ['लूका पैसियोली', 'एडम स्मिथ', 'मार्शल', 'रिकार्डो'], a: 0 }
+      ]
+    };
+
+    function startSubjectQuiz(body) {
+      const u = getCurrentUser();
+      const qs = shuffle(SUBJECT_BANKS[getClassTier()] || SUBJECT_BANKS.c6_8).slice(0, 5);
+      let idx = 0, score = 0;
+      function render() {
+        if (idx >= qs.length) {
+          const passed = score >= 3;
+          body.innerHTML = `<div class="text-center py-5 space-y-3"><div class="text-4xl">${passed ? '🏆' : '📚'}</div><h4 class="text-lg font-black">सही उत्तर: ${score} / ${qs.length}</h4><p class="text-xs font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}">${passed ? 'शाबाश! +30 XP मिल गए।' : 'XP के लिए कम से कम 3 सही उत्तर दें!'}</p><button onclick="openGame('gk')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">दोबारा खेलें</button></div>`;
+          if (passed) awardXP(30);
+          return;
+        }
+        const cur = qs[idx];
+        const correctText = cur.o[cur.a];
+        const shuffledOpts = shuffle(cur.o);
+        body.innerHTML = `<div class="space-y-3"><div class="flex justify-between text-[11px] font-bold text-purple-600"><span>${escapeHtml(u.cls)}</span><span>प्रश्न ${idx + 1}/${qs.length} • स्कोर: ${score}</span></div><h4 class="text-sm font-black text-slate-900 bg-purple-50 p-3.5 rounded-2xl">${escapeHtml(cur.q)}</h4><div class="space-y-2">${shuffledOpts.map(opt => `<button class="gk-opt tap-scale w-full text-left px-4 py-3 rounded-2xl bg-slate-100 text-xs font-extrabold" data-v="${escapeHtml(opt)}">${escapeHtml(opt)}</button>`).join('')}</div></div>`;
+        body.querySelectorAll('.gk-opt').forEach(b => b.onclick = () => {
+          if (b.dataset.v === correctText) score++; else showToast(`सही उत्तर: ${correctText}`, '💡');
+          idx++; render();
+        });
+      }
+      render();
+    }
+
+    /* ==================== STUDY GAME 3: CLASS-WISE NUMBER SEQUENCE ==================== */
+    function generateSeqQuestion(tier) {
+      if (tier === 'c1_2') { const s = Math.floor(Math.random() * 15) + 1; const d = Math.random() > 0.5 ? 1 : 2; const arr = [s, s + d, s + d * 2, s + d * 3]; const ans = s + d * 4; return { text: arr.join(', ') + ', ?', ans, opts: shuffle([ans, ans + 1, ans + 2, Math.max(1, ans - 1)]) }; }
+      if (tier === 'c3_5') { const d = Math.floor(Math.random() * 6) + 3; const s = Math.floor(Math.random() * 10) + 2; const arr = [s, s + d, s + d * 2, s + d * 3]; const ans = s + d * 4; return { text: arr.join(', ') + ', ?', ans, opts: shuffle([ans, ans + d, ans - 2, ans + 3]) }; }
+      if (tier === 'c6_8') { const n = Math.floor(Math.random() * 4) + 2; const arr = [n*n, (n+1)**2, (n+2)**2, (n+3)**2]; const ans = (n+4)**2; return { text: arr.join(', ') + ', ?', ans, opts: shuffle([ans, ans + 4, ans - 3, (n+5)**2]) }; }
+      if (tier === 'c9_10') {
+        if (Math.random() > 0.5) { const s = Math.floor(Math.random() * 3) + 2; const arr = [s, s*2, s*4, s*8]; const ans = s*16; return { text: `GP क्रम: ${arr.join(', ')}, ?`, ans, opts: shuffle([ans, ans + s*4, ans - s*2, s*12]) }; }
+        const n = Math.floor(Math.random() * 3) + 2; const arr = [n*n+1, (n+1)**2+1, (n+2)**2+1, (n+3)**2+1]; const ans = (n+4)**2+1; return { text: arr.join(', ') + ', ?', ans, opts: shuffle([ans, ans - 1, ans + 2, ans + 4]) };
+      }
+      const pool = [
+        { text: 'क्रमगुणित (n!): 1, 2, 6, 24, ?', ans: 120, opts: [120, 48, 96, 144] },
+        { text: 'फ़िबोनाची: 2, 3, 5, 8, 13, ?', ans: 21, opts: [21, 19, 20, 24] },
+        { text: 'n³ − 1: 0, 7, 26, 63, ?', ans: 124, opts: [124, 125, 99, 118] },
+        { text: 'GP (×3): 2, 6, 18, 54, ?', ans: 162, opts: [162, 108, 156, 180] },
+        { text: '2ⁿ + 1: 3, 5, 9, 17, ?', ans: 33, opts: [33, 31, 35, 29] }
+      ];
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      return { text: p.text, ans: p.ans, opts: shuffle(p.opts) };
+    }
+
+    function startSeqGame(body) {
+      const u = getCurrentUser();
+      const tier = getClassTier();
+      let q = 0, score = 0;
+      function next() {
+        if (q >= 4) {
+          const passed = score >= 3;
+          body.innerHTML = `<div class="text-center py-5 space-y-3"><div class="text-4xl">${passed ? '🔢' : '🤔'}</div><h4 class="text-lg font-black">स्कोर: ${score}/4</h4><p class="text-xs font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}">${passed ? '+20 XP जुड़ गए!' : 'XP के लिए कम से कम 3 सही दें।'}</p><button onclick="openGame('seq')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`;
+          if (passed) awardXP(20);
+          return;
+        }
+        const cur = generateSeqQuestion(tier);
+        body.innerHTML = `<div class="text-center space-y-4"><p class="text-xs font-bold text-slate-500">${escapeHtml(u.cls)} • सवाल ${q + 1}/4 • अगली संख्या?</p><div class="text-lg font-black text-purple-800 bg-purple-50 py-4 px-2 rounded-2xl">${cur.text}</div><div class="grid grid-cols-2 gap-2.5">${cur.opts.map(v => `<button data-v="${v}" class="seq-opt tap-scale py-3.5 rounded-2xl bg-slate-100 font-black">${v}</button>`).join('')}</div></div>`;
+        body.querySelectorAll('.seq-opt').forEach(b => b.onclick = () => {
+          if (Number(b.dataset.v) === cur.ans) score++; else showToast(`सही उत्तर: ${cur.ans}`, '💡');
+          q++; next();
+        });
+      }
+      next();
+    }
+
+    /* ==================== STUDY GAME 4: CLASS-WISE TRUE / FALSE ==================== */
+    const TF_BANKS = {
+      c1_2: [{ t: 'सप्ताह में 7 दिन होते हैं।', a: true }, { t: 'मछली आसमान में उड़ती है।', a: false }, { t: 'सूरज हमें रोशनी और गर्मी देता है।', a: true }, { t: 'एक वर्ष में 15 महीने होते हैं।', a: false }, { t: 'पेड़ हमें ऑक्सीजन और छाया देते हैं।', a: true }],
+      c3_5: [{ t: 'पृथ्वी सूर्य के चारों ओर घूमती है।', a: true }, { t: 'भारत का राष्ट्रीय फूल कमल है।', a: true }, { t: '1 घंटे में 100 मिनट होते हैं।', a: false }, { t: 'चंद्रमा पृथ्वी का प्राकृतिक उपग्रह है।', a: true }, { t: 'गंगा नदी राजस्थान से निकलती है।', a: false }],
+      c6_8: [{ t: 'ध्वनि निर्वात (Vacuum) में यात्रा नहीं कर सकती।', a: true }, { t: 'पारा (Mercury) कमरे के तापमान पर द्रव धातु है।', a: true }, { t: 'त्रिभुज के तीनों कोणों का योग 360° होता है।', a: false }, { t: 'अम्ल (Acid) नीले लिटमस को लाल कर देता है।', a: true }, { t: 'लोकसभा का कार्यकाल सामान्यतः 10 वर्ष होता है।', a: false }],
+      c9_10: [{ t: 'sin²θ + cos²θ का मान हर θ के लिए 1 होता है।', a: true }, { t: 'क्षार (Base) का pH मान 7 से कम होता है।', a: false }, { t: 'विद्युत धारा का SI मात्रक ऐम्पियर (Ampere) है।', a: true }, { t: '√2 एक परिमेय संख्या (Rational Number) है।', a: false }, { t: 'प्रकाश की चाल निर्वात में 3 × 10⁸ m/s होती है।', a: true }],
+      c11_12_sci: [{ t: 'd/dx (cos x) का मान −sin x होता है।', a: true }, { t: 'tan 90° का मान 0 होता है।', a: false }, { t: 'बेंजीन (C₆H₆) में 3 द्वि-बंध (Double bonds) होते हैं।', a: true }, { t: 'आदर्श गैस समीकरण PV = nRT है।', a: true }, { t: 'किसी सदिश (Vector) का स्वयं से क्रॉस प्रोडक्ट (A × A) शून्य नहीं होता।', a: false }],
+      c11_12_arts: [{ t: 'मुद्रास्फीति (Inflation) में वस्तुओं की कीमतें बढ़ती हैं।', a: true }, { t: 'भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।', a: true }, { t: 'बैलेंस शीट में संपत्ति और दायित्व+पूँजी बराबर नहीं होते।', a: false }, { t: 'रेपो रेट वह दर है जिस पर RBI बैंकों को ऋण देता है।', a: true }, { t: 'राज्यसभा कभी भंग नहीं होती, यह एक स्थायी सदन है।', a: true }]
+    };
+
+    function startTFGame(body) {
+      const u = getCurrentUser();
+      const qs = shuffle(TF_BANKS[getClassTier()] || TF_BANKS.c6_8).slice(0, 5);
+      let idx = 0, score = 0;
+      function next() {
+        if (idx >= qs.length) {
+          const passed = score >= 3;
+          body.innerHTML = `<div class="text-center py-5 space-y-3"><div class="text-4xl">${passed ? '✅' : '📘'}</div><h4 class="text-lg font-black">स्कोर: ${score}/${qs.length}</h4><p class="text-xs font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}">${passed ? '+20 XP मिल गए!' : 'XP के लिए कम से कम 3 सही दें।'}</p><button onclick="openGame('tf')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`;
+          if (passed) awardXP(20);
+          return;
+        }
+        const cur = qs[idx];
+        body.innerHTML = `<div class="text-center space-y-4"><p class="text-[11px] font-bold text-purple-600">${escapeHtml(u.cls)} • कथन ${idx + 1}/${qs.length}</p><h4 class="text-sm font-black bg-purple-50 p-4 rounded-2xl text-slate-900">${escapeHtml(cur.t)}</h4><div class="grid grid-cols-2 gap-3"><button id="tf-t" class="tap-scale py-3.5 rounded-2xl bg-emerald-500 text-white font-black text-sm">✅ सही</button><button id="tf-f" class="tap-scale py-3.5 rounded-2xl bg-rose-500 text-white font-black text-sm">❌ गलत</button></div></div>`;
+        document.getElementById('tf-t').onclick = () => { if (cur.a) score++; else showToast('यह कथन गलत था!', '❌'); idx++; next(); };
+        document.getElementById('tf-f').onclick = () => { if (!cur.a) score++; else showToast('यह कथन सही था!', '✅'); idx++; next(); };
+      }
+      next();
+    }
+
+    /* ==================== STUDY GAME 5: CLASS-WISE WORD SCRAMBLE ==================== */
+    const WORD_BANKS = {
+      c1_2: [{ w: 'SUN', hint: 'सूरज' }, { w: 'DOG', hint: 'कुत्ता' }, { w: 'BOOK', hint: 'किताब' }, { w: 'TREE', hint: 'पेड़' }, { w: 'MILK', hint: 'दूध' }],
+      c3_5: [{ w: 'SCHOOL', hint: 'विद्यालय' }, { w: 'FARMER', hint: 'किसान' }, { w: 'RIVER', hint: 'नदी' }, { w: 'PLANET', hint: 'ग्रह' }, { w: 'VILLAGE', hint: 'गाँव' }],
+      c6_8: [{ w: 'GRAVITY', hint: 'गुरुत्वाकर्षण' }, { w: 'SCIENCE', hint: 'विज्ञान' }, { w: 'HISTORY', hint: 'इतिहास' }, { w: 'CLIMATE', hint: 'जलवायु' }, { w: 'OXYGEN', hint: 'प्राणवायु गैस' }],
+      c9_10: [{ w: 'THEOREM', hint: 'गणित का प्रमेय' }, { w: 'CATALYST', hint: 'उत्प्रेरक' }, { w: 'VELOCITY', hint: 'वेग' }, { w: 'ELECTRON', hint: 'ऋणावेशित कण' }, { w: 'MOMENTUM', hint: 'संवेग' }],
+      c11_12_sci: [{ w: 'INTEGRAL', hint: 'समाकलन (Calculus)' }, { w: 'ENTROPY', hint: 'ऊष्मागतिकी की अव्यवस्था' }, { w: 'VECTOR', hint: 'सदिश राशि' }, { w: 'MATRIX', hint: 'आव्यूह' }, { w: 'ISOTOPE', hint: 'समस्थानिक' }],
+      c11_12_arts: [{ w: 'CAPITAL', hint: 'पूँजी (Commerce)' }, { w: 'DEMAND', hint: 'माँग (Economics)' }, { w: 'BUDGET', hint: 'बजट' }, { w: 'LEDGER', hint: 'खाताबही' }, { w: 'SENATE', hint: 'उच्च सदन' }]
+    };
+
+    function startScrambleGame(body) {
+      const u = getCurrentUser();
+      const list = shuffle(WORD_BANKS[getClassTier()] || WORD_BANKS.c6_8).slice(0, 3);
+      let idx = 0, score = 0;
+      function next() {
+        if (idx >= list.length) {
+          const passed = score >= 2;
+          body.innerHTML = `<div class="text-center py-5 space-y-3"><div class="text-4xl">${passed ? '🔤' : '📝'}</div><h4 class="text-lg font-black">सही शब्द: ${score}/${list.length}</h4><p class="text-xs font-bold ${passed ? 'text-emerald-600' : 'text-rose-600'}">${passed ? '+20 XP मिल गए!' : 'XP के लिए कम से कम 2 शब्द सही करें।'}</p><button onclick="openGame('scramble')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`;
+          if (passed) awardXP(20);
+          return;
+        }
+        const item = list[idx];
+        let scram = item.w.split('').sort(() => Math.random() - 0.5).join('');
+        if (scram === item.w) scram = item.w.split('').reverse().join('');
+        body.innerHTML = `<div class="text-center space-y-3"><p class="text-[11px] font-bold text-purple-600">${escapeHtml(u.cls)} • शब्द ${idx + 1}/${list.length}</p><p class="text-xs font-bold text-slate-600">संकेत: ${item.hint}</p><div class="text-2xl font-black tracking-widest text-purple-700 bg-purple-50 py-4 rounded-2xl">${scram.split('').join(' ')}</div><input id="scr-in" type="text" placeholder="सही English शब्द लिखें" class="w-full px-4 py-3 rounded-2xl border text-center font-black uppercase text-sm outline-none focus:border-purple-600" /><div class="grid grid-cols-2 gap-2"><button id="scr-skip" class="py-3 rounded-2xl bg-slate-100 text-slate-600 text-xs font-black">छोड़ें</button><button id="scr-go" class="py-3 rounded-2xl bg-purple-600 text-white text-xs font-black">चेक करें</button></div></div>`;
+        document.getElementById('scr-skip').onclick = () => { showToast(`उत्तर था: ${item.w}`, '💡'); idx++; next(); };
+        document.getElementById('scr-go').onclick = () => {
+          if (document.getElementById('scr-in').value.trim().toUpperCase() === item.w) { score++; showToast('बिल्कुल सही! 🎉', '✅'); idx++; next(); }
+          else showToast('सही नहीं है, फिर कोशिश करें!', '❌');
+        };
+      }
+      next();
+    }
+
+    /* ==================== FUN GAME 6: TIC-TAC-TOE UNBEATABLE MINIMAX AI (0 XP) ==================== */
+    function startTTTGame(body) {
+      let board = Array(9).fill(''), over = false;
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const checkWin = (b, p) => wins.some(w => w.every(i => b[i] === p));
+
+      function minimax(b, depth, isMax) {
+        if (checkWin(b, 'O')) return 10 - depth;
+        if (checkWin(b, 'X')) return depth - 10;
+        if (b.every(c => c !== '')) return 0;
+        if (isMax) {
+          let best = -Infinity;
+          for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = 'O'; best = Math.max(best, minimax(b, depth + 1, false)); b[i] = ''; }
+          return best;
+        } else {
+          let best = Infinity;
+          for (let i = 0; i < 9; i++) if (!b[i]) { b[i] = 'X'; best = Math.min(best, minimax(b, depth + 1, true)); b[i] = ''; }
+          return best;
+        }
+      }
+
+      function bestAIMove() {
+        let bestScore = -Infinity, move = -1;
+        for (let i = 0; i < 9; i++) if (!board[i]) { board[i] = 'O'; const sc = minimax(board, 0, false); board[i] = ''; if (sc > bestScore) { bestScore = sc; move = i; } }
+        return move;
+      }
+
+      function draw(msg = 'आपकी चाल (X) — PRO AI को हराकर दिखाओ!') {
+        body.innerHTML = `<div class="text-center space-y-3"><span class="inline-block text-[10px] font-extrabold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">🎉 सिर्फ़ मनोरंजन (0 XP) • Hard Minimax AI</span><p class="text-xs font-extrabold text-purple-800">${msg}</p><div class="grid grid-cols-3 gap-2 max-w-[240px] mx-auto">${board.map((c, i) => `<button data-i="${i}" class="ttt-c h-16 rounded-2xl bg-purple-50 border border-purple-100 text-2xl font-black ${c === 'X' ? 'text-purple-700' : 'text-rose-500'}">${c}</button>`).join('')}</div><button onclick="openGame('ttt')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-extrabold text-slate-700">फिर से खेलें</button></div>`;
+        body.querySelectorAll('.ttt-c').forEach(b => b.onclick = () => {
+          const i = Number(b.dataset.i);
+          if (over || board[i]) return;
+          board[i] = 'X';
+          if (checkWin(board, 'X')) { over = true; draw('🎉 कमाल! आप जीत गए (सिर्फ़ फन, 0 XP)'); return; }
+          if (board.every(c => c !== '')) { over = true; draw('🤝 मैच ड्रॉ! PRO AI को रोकना भी बढ़िया है।'); return; }
+          const ai = bestAIMove();
+          if (ai !== -1) board[ai] = 'O';
+          if (checkWin(board, 'O')) { over = true; draw('🤖 PRO AI जीत गया! फिर से ट्राय करो।'); return; }
+          if (board.every(c => c !== '')) { over = true; draw('🤝 मैच ड्रॉ! बढ़िया खेला।'); return; }
+          draw();
+        });
+      }
+      draw();
+    }
+
+    /* ==================== FUN GAME 7: SNAKE CLASSIC (0 XP) ==================== */
+    function startSnakeGame(body) {
+      let snake = [{ x: 5, y: 5 }], dir = { x: 1, y: 0 }, food = { x: 8, y: 5 }, score = 0;
+      const size = 12;
+      body.innerHTML = `<div class="text-center space-y-3"><div class="flex items-center justify-between text-xs font-black px-2"><span class="text-slate-500">🎉 सिर्फ़ फन (0 XP)</span><span class="text-purple-700">स्कोर: <span id="snk-s">0</span></span></div><canvas id="snk-c" width="240" height="240" class="mx-auto rounded-2xl bg-slate-900 border-2 border-purple-200"></canvas><div class="grid grid-cols-3 gap-2 max-w-[180px] mx-auto"><div></div><button id="snk-u" class="py-2 rounded-xl bg-purple-100 font-black">⬆️</button><div></div><button id="snk-l" class="py-2 rounded-xl bg-purple-100 font-black">⬅️</button><button id="snk-d" class="py-2 rounded-xl bg-purple-100 font-black">⬇️</button><button id="snk-r" class="py-2 rounded-xl bg-purple-100 font-black">➡️</button></div></div>`;
+      const ctx = document.getElementById('snk-c').getContext('2d');
+      document.getElementById('snk-u').onclick = () => { if (dir.y === 0) dir = { x: 0, y: -1 }; };
+      document.getElementById('snk-d').onclick = () => { if (dir.y === 0) dir = { x: 0, y: 1 }; };
+      document.getElementById('snk-l').onclick = () => { if (dir.x === 0) dir = { x: -1, y: 0 }; };
+      document.getElementById('snk-r').onclick = () => { if (dir.x === 0) dir = { x: 1, y: 0 }; };
+
+      currentGameInterval = setInterval(() => {
+        const head = { x: (snake[0].x + dir.x + size) % size, y: (snake[0].y + dir.y + size) % size };
+        if (snake.some(s => s.x === head.x && s.y === head.y)) { clearInterval(currentGameInterval); showToast(`गेम ओवर! स्कोर: ${score} (सिर्फ़ फन, 0 XP)`, '🐍'); return; }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) { score++; const sEl = document.getElementById('snk-s'); if (sEl) sEl.textContent = score; food = { x: Math.floor(Math.random() * size), y: Math.floor(Math.random() * size) }; } else snake.pop();
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 240, 240);
+        ctx.fillStyle = '#fb7185'; ctx.fillRect(food.x * 20 + 2, food.y * 20 + 2, 16, 16);
+        snake.forEach((s, i) => { ctx.fillStyle = i === 0 ? '#a855f7' : '#34d399'; ctx.fillRect(s.x * 20 + 2, s.y * 20 + 2, 16, 16); });
+      }, 220);
+    }
+
+    /* ==================== FUN GAME 8-11 (0 XP) ==================== */
+    function startMemoryGame(body) {
+      const icons = ['🌾','🌻','🐄','🚜','🏫','📚','🇮🇳','⭐'];
+      let deck = shuffle([...icons, ...icons]), open = [], matched = new Set();
+      function draw() {
+        body.innerHTML = `<div class="space-y-3 text-center"><span class="inline-block text-[10px] font-extrabold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">🎉 सिर्फ़ मनोरंजन (0 XP)</span><div class="grid grid-cols-4 gap-2">${deck.map((ic, i) => { const vis = open.includes(i) || matched.has(i); return `<button data-i="${i}" class="mem-c h-16 rounded-2xl text-2xl font-bold flex items-center justify-center ${vis ? 'bg-purple-100' : 'bg-purple-600 text-white'}">${vis ? ic : '?'}</button>`; }).join('')}</div></div>`;
+        body.querySelectorAll('.mem-c').forEach(b => b.onclick = () => {
+          const i = Number(b.dataset.i);
+          if (open.length === 2 || open.includes(i) || matched.has(i)) return;
+          open.push(i); draw();
+          if (open.length === 2) {
+            const [a, c] = open;
+            if (deck[a] === deck[c]) { matched.add(a); matched.add(c); open = []; if (matched.size === deck.length) setTimeout(() => body.innerHTML = `<div class="text-center py-6 space-y-3"><div class="text-4xl">🧠</div><h4 class="text-base font-black">सभी जोड़े मिल गए! (सिर्फ़ फन)</h4><button onclick="openGame('memory')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`, 300); else draw(); }
+            else setTimeout(() => { open = []; draw(); }, 600);
+          }
+        });
+      }
+      draw();
+    }
+
+    function startColorGame(body) {
+      const colors = [{ name: 'लाल', hex: '#ef4444' }, { name: 'नीला', hex: '#3b82f6' }, { name: 'हरा', hex: '#22c55e' }, { name: 'बैंगनी', hex: '#9333ea' }];
+      let step = 0, score = 0;
+      function next() {
+        if (step >= 5) { body.innerHTML = `<div class="text-center py-6 space-y-3"><div class="text-4xl">🎨</div><h4 class="text-lg font-black">स्कोर: ${score}/5 (सिर्फ़ फन)</h4><button onclick="openGame('color')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`; return; }
+        const word = colors[Math.floor(Math.random() * colors.length)];
+        const ink = colors[Math.floor(Math.random() * colors.length)];
+        body.innerHTML = `<div class="text-center space-y-4"><p class="text-xs font-bold text-slate-500">🎉 सिर्फ़ फन (0 XP) • शब्द का <strong>असली रंग</strong> चुनें (${step + 1}/5)</p><div class="text-4xl font-black py-5 bg-slate-50 rounded-2xl" style="color:${ink.hex}">${word.name}</div><div class="grid grid-cols-2 gap-2.5">${colors.map(c => `<button data-n="${c.name}" class="col-opt py-3 rounded-2xl bg-slate-100 font-black text-xs">${c.name}</button>`).join('')}</div></div>`;
+        body.querySelectorAll('.col-opt').forEach(b => b.onclick = () => { if (b.dataset.n === ink.name) score++; step++; next(); });
+      }
+      next();
+    }
+
+    function startSimonGame(body) {
+      const seq = Array.from({ length: 4 }, () => Math.floor(Math.random() * 4));
+      let userSeq = [], playing = true;
+      const bgs = ['bg-rose-500', 'bg-blue-500', 'bg-emerald-500', 'bg-amber-400'];
+      body.innerHTML = `<div class="text-center space-y-3"><span class="inline-block text-[10px] font-extrabold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">🎉 सिर्फ़ फन (0 XP)</span><p id="sim-msg" class="text-xs font-extrabold text-purple-700">चमकता क्रम ध्यान से देखें...</p><div class="grid grid-cols-2 gap-3">${bgs.map((bg, i) => `<button id="sim-${i}" class="h-24 rounded-2xl ${bg} opacity-45 transition-opacity"></button>`).join('')}</div></div>`;
+      seq.forEach((n, idx) => {
+        setTimeout(() => {
+          const el = document.getElementById('sim-' + n); if (!el) return;
+          el.classList.remove('opacity-45');
+          setTimeout(() => el.classList.add('opacity-45'), 420);
+          if (idx === seq.length - 1) setTimeout(() => { playing = false; const m = document.getElementById('sim-msg'); if (m) m.textContent = 'अब वही क्रम टैप करें!'; }, 500);
+        }, 700 * (idx + 1));
+      });
+      bgs.forEach((_, i) => {
+        document.getElementById('sim-' + i).onclick = () => {
+          if (playing) return;
+          userSeq.push(i);
+          if (userSeq[userSeq.length - 1] !== seq[userSeq.length - 1]) { showToast('क्रम गलत हो गया! फिर कोशिश करें।', '❌'); openGame('simon'); }
+          else if (userSeq.length === seq.length) { showToast('बढ़िया! पूरा पैटर्न सही याद रखा (सिर्फ़ फन) 🎉', '💡'); openGame('simon'); }
+        };
+      });
+    }
+
+    function startReactionGame(body) {
+      let ready = false, startT = 0;
+      body.innerHTML = `<div class="space-y-2 text-center"><span class="inline-block text-[10px] font-extrabold bg-slate-100 text-slate-600 px-3 py-1 rounded-full">🎉 सिर्फ़ फन (0 XP)</span><button id="react-box" class="w-full h-48 rounded-3xl bg-rose-500 text-white font-black text-base flex items-center justify-center">रुकें... हरा होने पर टैप करें!</button></div>`;
+      const t = setTimeout(() => {
+        const box = document.getElementById('react-box'); if (!box) return;
+        ready = true; startT = performance.now();
+        box.className = 'w-full h-48 rounded-3xl bg-emerald-500 text-white font-black text-xl flex items-center justify-center';
+        box.textContent = 'अभी टैप करें! ⚡';
+      }, 1500 + Math.random() * 2200);
+      document.getElementById('react-box').onclick = () => {
+        if (!ready) { clearTimeout(t); showToast('बहुत जल्दी टैप कर दिया!', '⏱️'); openGame('react'); return; }
+        const ms = Math.round(performance.now() - startT);
+        body.innerHTML = `<div class="text-center py-6 space-y-3"><div class="text-4xl">⚡</div><h4 class="text-xl font-black text-emerald-600">${ms} ms</h4><p class="text-xs text-slate-500">मनोरंजन स्पीड टेस्ट (0 XP)</p><button onclick="openGame('react')" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white text-xs font-black">फिर खेलें</button></div>`;
+      };
+    }
+
+    /* ==================== SECRET ADMIN PANEL (BACKEND AUTH + LIVE FIREBASE CRUD) ==================== */
+    async function openAdminAuthModal() {
+      if (adminToken) {
+        openAdminPanel();
+        return;
+      }
+      const modal = document.getElementById('admin-login-modal');
+      const title = document.getElementById('admin-modal-title');
+      const loadingMsg = document.getElementById('admin-loading-msg');
+      const statusErr = document.getElementById('admin-status-err');
+      const setupForm = document.getElementById('admin-setup-form');
+      const verifyForm = document.getElementById('admin-verify-form');
+
+      title.textContent = '🔐 एडमिन एक्सेस';
+      loadingMsg.classList.remove('hidden');
+      statusErr.classList.add('hidden');
+      setupForm.classList.add('hidden');
+      verifyForm.classList.add('hidden');
+      document.getElementById('admin-setup-err').classList.add('hidden');
+      document.getElementById('admin-verify-err').classList.add('hidden');
+      modal.classList.remove('hidden');
+
+      const res = await apiRequest('/api/admin/status', { timeoutMs: 65000 });
+      loadingMsg.classList.add('hidden');
+
+      if (!res.ok || !res.data || !res.data.ok) {
+        statusErr.textContent = (res.data && res.data.error) || 'सर्वर से संपर्क नहीं हो पाया। कृपया थोड़ी देर बाद दोबारा कोशिश करें।';
+        statusErr.classList.remove('hidden');
+        return;
+      }
+
+      if (!res.data.hasPassword) {
+        title.textContent = '🔐 वन-टाइम एडमिन पासवर्ड बनाएँ';
+        setupForm.classList.remove('hidden');
+        document.getElementById('admin-new-pass').value = '';
+        document.getElementById('admin-confirm-pass').value = '';
+        setTimeout(() => document.getElementById('admin-new-pass').focus(), 80);
+      } else {
+        title.textContent = '🔐 एडमिन लॉगिन';
+        verifyForm.classList.remove('hidden');
+        const passInput = document.getElementById('admin-pass-input');
+        const btn = document.getElementById('admin-verify-btn');
+        passInput.disabled = false;
+        btn.disabled = false;
+        btn.textContent = 'एंटर करें';
+        passInput.value = '';
+        setTimeout(() => passInput.focus(), 80);
+      }
+    }
+
+    function bindSecretTrigger(id) {
+      const el = document.getElementById(id); if (!el) return;
+      let taps = 0, timer = null;
+      el.addEventListener('click', () => {
+        taps++; clearTimeout(timer);
+        if (taps >= 5) { taps = 0; openAdminAuthModal(); }
+        else timer = setTimeout(() => { taps = 0; }, 3000);
+      });
+    }
+    bindSecretTrigger('bell-trigger');
+    bindSecretTrigger('title-trigger');
+    bindSecretTrigger('version-trigger');
+
+    function closeAdminLogin() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-new-pass').value = '';
+      document.getElementById('admin-confirm-pass').value = '';
+    }
+
+    document.getElementById('admin-setup-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const errBox = document.getElementById('admin-setup-err');
+      const btn = document.getElementById('admin-setup-btn');
+      errBox.classList.add('hidden');
+      const p1 = document.getElementById('admin-new-pass').value;
+      const p2 = document.getElementById('admin-confirm-pass').value;
+      if (!p1 || p1.length < 4) {
+        errBox.textContent = 'पासवर्ड कम से कम 4 अक्षर या अंक का होना चाहिए।';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (p1 !== p2) {
+        errBox.textContent = 'दोनों पासवर्ड एक जैसे नहीं हैं, दोबारा जाँचें।';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'सेट हो रहा है... ⏳';
+      const res = await apiRequest('/api/admin/setup', { method: 'POST', body: { password: p1 } });
+      btn.disabled = false;
+      btn.textContent = 'पासवर्ड लॉक करें और खोलें 🔒';
+
+      if (!res.ok || !res.data.ok || !res.data.token) {
+        errBox.textContent = (res.data && res.data.error) || 'पासवर्ड सेट नहीं हो सका।';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      setAdminToken(res.data.token);
+      closeAdminLogin();
+      openAdminPanel();
+      showToast('आपका एडमिन पासवर्ड सर्वर पर स्थायी रूप से लॉक हो गया!', '🔐');
+    });
+
+    document.getElementById('admin-verify-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const errBox = document.getElementById('admin-verify-err');
+      const passInput = document.getElementById('admin-pass-input');
+      const btn = document.getElementById('admin-verify-btn');
+      errBox.classList.add('hidden');
+      const entered = passInput.value;
+      if (!entered) return;
+
+      btn.disabled = true;
+      btn.textContent = 'जाँच हो रही है... ⏳';
+      const res = await apiRequest('/api/admin/login', { method: 'POST', body: { password: entered } });
+      btn.disabled = false;
+      btn.textContent = 'एंटर करें';
+
+      if (res.ok && res.data.ok && res.data.token) {
+        setAdminToken(res.data.token);
+        closeAdminLogin();
+        openAdminPanel();
+        showToast('एडमिन लॉगिन सफल!', '👑');
+        return;
+      }
+
+      errBox.textContent = (res.data && res.data.error) || 'गलत पासवर्ड!';
+      errBox.classList.remove('hidden');
+      passInput.value = '';
+      if (res.data && res.data.blocked) {
+        passInput.disabled = true;
+        btn.disabled = true;
+        btn.textContent = 'स्थायी रूप से ब्लॉक';
+      } else {
+        passInput.focus();
       }
     });
+
+    function logoutAdmin() {
+      setAdminToken('');
+      liveReportsCache = [];
+      closeAdminPanel();
+      showToast('एडमिन लॉगआउट हो गया।', '🚪');
+    }
+
+    function openAdminPanel() {
+      if (!adminToken) { openAdminAuthModal(); return; }
+      document.getElementById('adm-intro-enabled').checked = state.intro.enabled !== false;
+      updateAdminIntroStatus();
+      document.getElementById('adm-temp').value = state.weather.temp;
+      document.getElementById('adm-wheat').value = state.mandi.wheat;
+      document.getElementById('adm-paddy').value = state.mandi.paddy;
+      document.getElementById('adm-ad-title').value = state.ad.title;
+      document.getElementById('adm-ad-desc').value = state.ad.desc;
+      document.getElementById('adm-ad-phone').value = state.ad.phone;
+      renderAdminLists();
+      document.getElementById('admin-panel-modal').classList.remove('hidden');
+      loadAdminReports();
+    }
+
+    function closeAdminPanel() { document.getElementById('admin-panel-modal').classList.add('hidden'); }
+
+    function switchAdminTab(tab) {
+      ['news', 'contacts', 'reports', 'users'].forEach(t => {
+        document.getElementById('adm-tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('adm-btn-' + t).className = t === tab ? 'adm-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-purple-600 text-white' : 'adm-tab-btn py-2 rounded-xl text-[11px] font-extrabold text-slate-600';
+      });
+      if (tab === 'reports' && adminToken) loadAdminReports();
+    }
+
+    async function loadAdminReports() {
+      if (!adminToken) return;
+      isLoadingReports = true;
+      renderAdminLists();
+      const res = await apiRequest('/api/admin/reports', { auth: true });
+      isLoadingReports = false;
+      if (res.ok && res.data && res.data.ok && Array.isArray(res.data.reports)) {
+        liveReportsCache = res.data.reports;
+      }
+      renderAdminLists();
+    }
+
+    document.getElementById('adm-banner-file').addEventListener('change', e => {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => { state.bannerImg = r.result; saveState(); renderHeaderAndWidgets(); showToast('हेडर बैनर इस फोन पर अपडेट हो गया!', '🌅'); };
+      r.readAsDataURL(file);
+    });
+    function resetBannerPhoto() { state.bannerImg = ''; saveState(); renderHeaderAndWidgets(); showToast('डिफ़ॉल्ट बैनर सेट!', '🌅'); }
+
+    async function saveLiveWidgets() {
+      if (!adminToken) { openAdminAuthModal(); return; }
+      const payload = {
+        weather: { temp: document.getElementById('adm-temp').value.trim() || '28°C', loc: state.weather.loc || 'नगलिया गौरौला' },
+        mandi: {
+          wheat: document.getElementById('adm-wheat').value.trim() || 'गेहूँ: ₹2150/qtl',
+          paddy: document.getElementById('adm-paddy').value.trim() || 'धान: ₹1900/qtl'
+        },
+        ad: {
+          title: document.getElementById('adm-ad-title').value.trim() || state.ad.title,
+          desc: document.getElementById('adm-ad-desc').value.trim() || state.ad.desc,
+          phone: document.getElementById('adm-ad-phone').value.trim() || state.ad.phone
+        }
+      };
+      const res = await apiRequest('/api/admin/widgets', { method: 'POST', body: payload, auth: true });
+      if (!res.ok || !res.data.ok) {
+        showToast((res.data && res.data.error) || 'अपडेट सेव नहीं हो पाया।', '⚠️');
+        return;
+      }
+      state.weather = payload.weather;
+      state.mandi = payload.mandi;
+      state.ad = payload.ad;
+      saveState(); renderHeaderAndWidgets();
+      showToast('मौसम, मंडी भाव व विज्ञापन सभी के लिए लाइव हो गए!', '✅');
+    }
+
+    async function addAdminPost() {
+      if (!adminToken) { openAdminAuthModal(); return; }
+      const title = document.getElementById('adm-post-title').value.trim();
+      const desc = document.getElementById('adm-post-desc').value.trim();
+      const videoUrl = document.getElementById('adm-post-video').value.trim();
+      const reelAutoplay = document.getElementById('adm-post-autoplay').checked;
+      const cat = document.getElementById('adm-post-cat').value;
+
+      if (!title || !desc) { showToast('शीर्षक और जानकारी दोनों लिखें!', '⚠️'); return; }
+
+      const btn = document.getElementById('adm-publish-btn');
+      btn.disabled = true;
+      btn.textContent = 'पब्लिश हो रहा है... ⏳';
+
+      try {
+        const localVideoItems = pendingPostMedia.filter(m => m.kind === 'video');
+        const imageItems = pendingPostMedia.filter(m => m.kind === 'image').slice(0, 4);
+
+        const publicMedia = [];
+        for (const img of imageItems) {
+          const dataUrl = await compressImageToDataUrl(img.file, 880, 0.68);
+          publicMedia.push({ kind: 'image', src: dataUrl });
+        }
+
+        // Re-compress more aggressively if combined Firestore document would approach 1 MB limit
+        let approxBytes = JSON.stringify({ title, desc, videoUrl, media: publicMedia }).length;
+        if (approxBytes > 780000 && imageItems.length > 0) {
+          publicMedia.length = 0;
+          for (const img of imageItems) {
+            const dataUrl = await compressImageToDataUrl(img.file, 600, 0.52);
+            publicMedia.push({ kind: 'image', src: dataUrl });
+          }
+          approxBytes = JSON.stringify({ title, desc, videoUrl, media: publicMedia }).length;
+          if (approxBytes > 860000) {
+            showToast('फोटो का कुल साइज़ ज़्यादा है — कृपया 1–2 फोटो ही चुनें।', '⚠️');
+            return;
+          }
+        }
+
+        if (videoUrl) {
+          const yt = getYoutubeEmbed(videoUrl);
+          if (yt) publicMedia.push({ kind: 'youtube', src: yt });
+          else publicMedia.push({ kind: 'video', src: videoUrl });
+        }
+
+        const dateLabel = new Date().toLocaleDateString('hi-IN', { day: 'numeric', month: 'short' });
+
+        // If user selected local gallery videos, save a local-only post for this phone (Firestore cannot store huge video files directly)
+        if (localVideoItems.length > 0) {
+          const localMedia = [];
+          for (const v of localVideoItems) {
+            const medId = await saveMediaBlob(v.file);
+            localMedia.push({ kind: 'video', src: 'idb:' + medId });
+          }
+          publicMedia.forEach(pm => localMedia.push(pm));
+          state.posts.unshift({
+            id: 'local_' + Date.now(),
+            cat,
+            title,
+            desc,
+            videoUrl,
+            media: localMedia,
+            reelAutoplay,
+            date: dateLabel,
+            likes: 0,
+            liked: false,
+            localOnly: true
+          });
+          saveState();
+          renderFeed();
+          renderAdminLists();
+          ['adm-post-title', 'adm-post-video', 'adm-post-desc'].forEach(id => document.getElementById(id).value = '');
+          clearPendingPostMedia();
+          showToast('वीडियो सिर्फ़ इस फोन में सेव हुआ (सबको दिखाने के लिए YouTube/MP4 लिंक डालें)।', '📱');
+          return;
+        }
+
+        const res = await apiRequest('/api/admin/posts', {
+          method: 'POST',
+          auth: true,
+          body: {
+            cat,
+            title,
+            desc,
+            videoUrl,
+            media: publicMedia,
+            reelAutoplay,
+            date: dateLabel,
+            likes: 0
+          }
+        });
+
+        if (!res.ok || !res.data.ok) {
+          showToast((res.data && res.data.error) || 'पोस्ट पब्लिश नहीं हो सकी।', '⚠️');
+          return;
+        }
+
+        ['adm-post-title', 'adm-post-video', 'adm-post-desc'].forEach(id => document.getElementById(id).value = '');
+        clearPendingPostMedia();
+        await loadPublicData();
+        renderAdminLists();
+        showToast('नई पोस्ट सभी गाँव वालों के लिए लाइव हो गई! 🚀', '🎬');
+      } catch (err) {
+        showToast('मीडिया प्रोसेस करने में दिक्कत आई, दोबारा कोशिश करें।', '⚠️');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'पोस्ट पब्लिश करें 🚀';
+      }
+    }
+
+    async function deletePost(id) {
+      const target = state.posts.find(p => p.id === id);
+      if (target && !target.localOnly && !DEFAULT_POST_IDS.has(id)) {
+        if (!adminToken) { openAdminAuthModal(); return; }
+        const res = await apiRequest('/api/admin/posts/' + encodeURIComponent(id), { method: 'DELETE', auth: true });
+        if (!res.ok || !res.data.ok) {
+          showToast((res.data && res.data.error) || 'पोस्ट हट नहीं सकी।', '⚠️');
+          return;
+        }
+      }
+      if (target && Array.isArray(target.media)) {
+        for (const m of target.media) {
+          if (m.src && m.src.startsWith('idb:')) await deleteMediaBlob(m.src.slice(4));
+        }
+      }
+      state.posts = state.posts.filter(p => p.id !== id);
+      saveState(); renderFeed(); renderAdminLists();
+      showToast('पोस्ट हटा दी गई।', '🗑️');
+    }
+
+    async function addAdminContact() {
+      if (!adminToken) { openAdminAuthModal(); return; }
+      const name = document.getElementById('adm-c-name').value.trim();
+      const phone = document.getElementById('adm-c-phone').value.trim();
+      if (!name || !phone) { showToast('नाम और फोन नंबर ज़रूरी है!', '⚠️'); return; }
+      const files = [...(document.getElementById('adm-c-photo').files || [])].slice(0, 3);
+      let photos = [];
+      try {
+        for (const f of files) {
+          const url = await compressImageToDataUrl(f, 700, 0.62);
+          photos.push(url);
+        }
+      } catch (e) {
+        showToast('फोटो पढ़ने में दिक्कत आई।', '⚠️');
+        return;
+      }
+      const payload = {
+        name,
+        cat: document.getElementById('adm-c-cat').value.trim() || 'सेवा',
+        phone,
+        addr: document.getElementById('adm-c-addr').value.trim() || 'नगलिया गौरौला',
+        time: 'सुबह 8:00 - रात 8:00',
+        desc: document.getElementById('adm-c-desc').value.trim() || '-',
+        shopPhotos: photos
+      };
+      if (JSON.stringify(payload).length > 860000) {
+        showToast('दुकान की फोटो का साइज़ ज़्यादा है — 1 या 2 छोटी फोटो चुनें।', '⚠️');
+        return;
+      }
+      const res = await apiRequest('/api/admin/contacts', { method: 'POST', auth: true, body: payload });
+      if (!res.ok || !res.data.ok) {
+        showToast((res.data && res.data.error) || 'संपर्क सेव नहीं हो पाया।', '⚠️');
+        return;
+      }
+      ['adm-c-name','adm-c-cat','adm-c-phone','adm-c-addr','adm-c-desc'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('adm-c-photo').value = '';
+      await loadPublicData();
+      renderAdminLists();
+      showToast('नया संपर्क सभी के लिए लाइव जुड़ गया!', '✅');
+    }
+
+    async function deleteContact(id) {
+      if (!DEFAULT_CONTACT_IDS.has(id)) {
+        if (!adminToken) { openAdminAuthModal(); return; }
+        const res = await apiRequest('/api/admin/contacts/' + encodeURIComponent(id), { method: 'DELETE', auth: true });
+        if (!res.ok || !res.data.ok) {
+          showToast((res.data && res.data.error) || 'संपर्क हट नहीं सका।', '⚠️');
+          return;
+        }
+      }
+      state.contacts = state.contacts.filter(c => c.id !== id);
+      saveState(); renderContacts(); renderAdminLists();
+      showToast('संपर्क हटा दिया गया।', '🗑️');
+    }
+
+    async function deleteReport(id) {
+      if (!adminToken) { openAdminAuthModal(); return; }
+      const res = await apiRequest('/api/admin/reports/' + encodeURIComponent(id), { method: 'DELETE', auth: true });
+      if (!res.ok || !res.data.ok) {
+        showToast((res.data && res.data.error) || 'रिपोर्ट हट नहीं सकी।', '⚠️');
+        return;
+      }
+      liveReportsCache = liveReportsCache.filter(r => r.id !== id);
+      state.reports = state.reports.filter(r => r.id !== id);
+      saveState(); renderUserReports(); renderAdminLists();
+      showToast('रिपोर्ट हटा दी गई।', '🗑️');
+    }
+
+    function renderAdminLists() {
+      document.getElementById('adm-posts-list').innerHTML = state.posts.map(p => {
+        const slides = getPostSlides(p);
+        const tag = p.localOnly ? ' • 📱 सिर्फ़ इस फोन में' : (DEFAULT_POST_IDS.has(p.id) ? ' • डिफ़ॉल्ट' : ' • 🌐 लाइव');
+        return `
+          <div class="ios-card rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <p class="font-bold truncate">${escapeHtml(p.title)}</p>
+              <p class="text-[10px] text-slate-400">${slides.length ? slides.length + ' मीडिया स्लाइड' : 'सिर्फ़ टेक्स्ट'}${tag}</p>
+            </div>
+            <button onclick="deletePost('${escapeHtml(p.id)}')" class="shrink-0 text-rose-600 font-black px-2 py-1">हटाएँ</button>
+          </div>`;
+      }).join('');
+      document.getElementById('adm-contacts-list').innerHTML = state.contacts.map(c => `<div class="ios-card rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs"><span class="font-bold truncate">${escapeHtml(c.name)}</span><button onclick="deleteContact('${escapeHtml(c.id)}')" class="text-rose-600 font-black px-2 py-1">हटाएँ</button></div>`).join('');
+
+      const repHeader = `<div class="flex items-center justify-between mb-1"><span class="text-xs font-black text-slate-700">📩 गाँव वालों की रिपोर्ट्स (${liveReportsCache.length})</span><button type="button" onclick="loadAdminReports()" class="text-[11px] font-black text-purple-700 bg-purple-100 px-2.5 py-1 rounded-lg">↻ रीफ्रेश</button></div>`;
+      if (isLoadingReports) {
+        document.getElementById('adm-tab-reports').innerHTML = repHeader + `<div class="ios-card rounded-2xl p-5 text-center text-xs font-bold text-purple-700">⏳ रिपोर्ट्स लोड हो रही हैं...</div>`;
+      } else {
+        document.getElementById('adm-tab-reports').innerHTML = repHeader + (liveReportsCache.length
+          ? liveReportsCache.map(r => `<div class="ios-card rounded-2xl p-3 text-xs space-y-1"><div class="flex justify-between items-center"><strong class="text-purple-700">${escapeHtml(r.type)}</strong><button onclick="deleteReport('${escapeHtml(r.id)}')" class="text-rose-600 font-bold">हटाएँ</button></div><p class="font-bold">${escapeHtml(r.name)} (${escapeHtml(r.mohalla || '-')})</p><p class="text-slate-600">${escapeHtml(r.msg)}</p><p class="text-[10px] text-slate-400">${escapeHtml(r.date || '')}</p></div>`).join('')
+          : `<div class="ios-card rounded-2xl p-5 text-center text-xs font-bold text-slate-400">अभी कोई नई रिपोर्ट नहीं है।</div>`);
+      }
+
+      const allUsers = [...Object.values(state.accounts), ...(state.serverLeaderboard || []), ...state.leaderboard];
+      const seenU = new Set();
+      const uniqueUsers = allUsers.filter(u => {
+        if (!u || !u.username || seenU.has(u.username)) return false;
+        seenU.add(u.username);
+        return true;
+      });
+      document.getElementById('adm-tab-users').innerHTML =
+        `<p class="text-[10px] font-semibold text-slate-500 bg-white rounded-xl p-2.5 border border-purple-100">छात्र अकाउंट्स व XP अभी इस फोन पर सेव हो रहे हैं; क्लाउड सिंक अगले अपडेट में जोड़ा जा सकता है।</p>` +
+        uniqueUsers.map(u => `<div class="ios-card rounded-xl p-3 flex items-center justify-between text-xs"><div><p class="font-black">${escapeHtml(u.name)}</p><p class="text-[10px] text-slate-500">@${escapeHtml(u.username)} • ${escapeHtml(u.cls)}</p></div><span class="font-black text-purple-700">${u.xp || 0} XP</span></div>`).join('');
+    }
+
+    /* ==================== HELPERS ==================== */
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function shareApp() {
+      const txt = 'श्री विष्णु APP - नगलिया गौरौला: गाँव की खबरें, रील वीडियो, फोटो गैलरी, मंडी भाव और पढ़ाई के गेम्स!';
+      if (navigator.share) navigator.share({ title: 'श्री विष्णु APP', text: txt }).catch(() => {});
+      else showToast('लिंक शेयर करने के लिए तैयार है!', '📤');
+    }
+    /* ==================== PURE FULLSCREEN LOADING ANIMATION CONTROLLER ==================== */
+    let introIsActive = false;
+    let introVideoEnded = false;
+    let appReady = false;
+    let introSafetyTimer = null;
+
+    function checkIntroCanClose() {
+      if (!introIsActive) return;
+      if (introVideoEnded && appReady) {
+        finishIntroSplash();
+      }
+    }
+
+    function markAppReady() {
+      appReady = true;
+      checkIntroCanClose();
+    }
+
+    function unmuteIntroSilently() {
+      if (!introIsActive) return;
+      const vid = document.getElementById('intro-video');
+      if (vid && vid.muted) {
+        vid.muted = false;
+        vid.volume = 1.0;
+        vid.play().catch(() => {});
+      }
+    }
+
+    function finishIntroSplash() {
+      if (!introIsActive) return;
+      introIsActive = false;
+      clearTimeout(introSafetyTimer);
+
+      const vid = document.getElementById('intro-video');
+      if (vid) {
+        try { vid.pause(); } catch (err) {}
+      }
+
+      const splash = document.getElementById('intro-splash');
+      if (splash) splash.classList.add('intro-hidden');
+
+      setTimeout(() => {
+        setupReelAutoplayObserver();
+        if (!getCurrentUser() && !state.onboardingSeen) {
+          openAuthModal('register', true);
+        }
+      }, 460);
+    }
+
+    async function resolveIntroVideoUrl() {
+      // 1. Video uploaded in Admin Panel (IndexedDB)
+      if (state.intro && state.intro.videoIdbV7) {
+        const url = await getMediaUrl(state.intro.videoIdbV7);
+        if (url) return url;
+      }
+      // 2. Local video file in ~/vishnu_app/ folder
+      for (const candidate of ['./intro.mp4', './111523.mp4', './video_1.mp4']) {
+        try {
+          const res = await fetch(candidate, { method: 'HEAD' });
+          if (res.ok) return candidate;
+        } catch (err) {}
+      }
+      return '';
+    }
+
+    async function startIntroSplash(fromUserGesture = false) {
+      const splash = document.getElementById('intro-splash');
+      const vid = document.getElementById('intro-video');
+      if (!splash || !vid) return;
+
+      if (!fromUserGesture && state.intro && state.intro.enabled === false) {
+        splash.classList.add('intro-hidden');
+        introIsActive = false;
+        if (!getCurrentUser() && !state.onboardingSeen) {
+          setTimeout(() => openAuthModal('register', true), 400);
+        }
+        return;
+      }
+
+      // Pause background reels while loading animation plays
+      document.querySelectorAll('.reel-video').forEach(v => { try { v.pause(); } catch (e) {} });
+
+      introIsActive = true;
+      introVideoEnded = false;
+      if (fromUserGesture) appReady = true;
+      clearTimeout(introSafetyTimer);
+      splash.classList.remove('intro-hidden');
+
+      const videoUrl = await resolveIntroVideoUrl();
+
+      if (!videoUrl) {
+        // Video not placed yet -> do not trap user on blank screen
+        introVideoEnded = true;
+        setTimeout(() => {
+          appReady = true;
+          finishIntroSplash();
+          showToast('एनीमेशन लगाने के लिए intro.mp4 कॉपी करें या Admin Panel से वीडियो चुनें', '🎥');
+        }, 400);
+        return;
+      }
+
+      vid.src = videoUrl;
+      vid.currentTime = 0;
+      vid.loop = false;
+      vid.muted = false;
+      vid.volume = 1.0;
+
+      vid.onloadedmetadata = () => {
+        clearTimeout(introSafetyTimer);
+        const maxWait = (vid.duration && isFinite(vid.duration) && vid.duration > 0)
+          ? Math.round((vid.duration + 4) * 1000)
+          : 15000;
+        introSafetyTimer = setTimeout(() => {
+          introVideoEnded = true;
+          appReady = true;
+          finishIntroSplash();
+        }, maxWait);
+      };
+
+      vid.onended = () => {
+        introVideoEnded = true;
+        checkIntroCanClose();
+      };
+
+      vid.onerror = () => {
+        introVideoEnded = true;
+        appReady = true;
+        finishIntroSplash();
+      };
+
+      // Safety fallback in case metadata never loads
+      introSafetyTimer = setTimeout(() => {
+        introVideoEnded = true;
+        appReady = true;
+        finishIntroSplash();
+      }, 15000);
+
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.catch(() => {
+          // If browser blocks unmuted autoplay before first screen touch, play muted immediately (zero overlay text)
+          vid.muted = true;
+          vid.play().catch(() => {
+            introVideoEnded = true;
+            appReady = true;
+            finishIntroSplash();
+          });
+        });
+      }
+    }
+
+    function replayIntroAnimation() {
+      startIntroSplash(true);
+    }
+
+    /* ==================== ADMIN INTRO ANIMATION HANDLERS ==================== */
+    function updateAdminIntroStatus() {
+      const el = document.getElementById('adm-intro-status');
+      if (!el) return;
+      const hasVid = !!(state.intro && state.intro.videoIdbV7);
+      el.textContent = hasVid
+        ? 'स्थिति: ✅ गैलरी से नया लोडिंग एनीमेशन सेव है'
+        : 'स्थिति: 📁 फोल्डर का intro.mp4 / 111523.mp4 उपयोग होगा';
+    }
+
+    document.getElementById('adm-intro-video-file').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      showToast('लोडिंग एनीमेशन सेव हो रहा है... ⏳', '🎥');
+      try {
+        if (state.intro.videoIdbV7) await deleteMediaBlob(state.intro.videoIdbV7);
+        const id = await saveMediaBlob(file);
+        state.intro.videoIdbV7 = id;
+        saveState();
+        updateAdminIntroStatus();
+        showToast('नया लोडिंग एनीमेशन सेव हो गया! 🌅', '✅');
+      } catch (err) {
+        showToast('वीडियो सेव करने में दिक्कत आई।', '⚠️');
+      }
+      e.target.value = '';
+    });
+
+    function saveIntroSettings() {
+      state.intro.enabled = document.getElementById('adm-intro-enabled').checked;
+      saveState();
+      updateAdminIntroStatus();
+      showToast('लोडिंग एनीमेशन सेटिंग सेव हो गई!', '✅');
+    }
+
+    function previewIntroFromAdmin() {
+      saveIntroSettings();
+      closeAdminPanel();
+      startIntroSplash(true);
+    }
+
+    async function clearCustomIntroMedia() {
+      if (state.intro.videoIdbV7) await deleteMediaBlob(state.intro.videoIdbV7);
+      state.intro.videoIdbV7 = '';
+      saveState();
+      updateAdminIntroStatus();
+      showToast('फोल्डर का डिफ़ॉल्ट intro.mp4 सेट हो गया!', '♻️');
+    }
+
+    function resetLocalData() {
+      if (confirm('क्या आप सारा डेटा डिफ़ॉल्ट पर रीसेट करना चाहते हैं?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        try { indexedDB.deleteDatabase(MEDIA_DB_NAME); } catch (e) {}
+        mediaDbPromise = null;
+        mediaUrlCache.clear();
+        state = loadState();
+        init(false);
+        showToast('डेटा रीसेट हो गया!', '♻️');
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        document.querySelectorAll('.reel-video').forEach(v => { try { v.pause(); } catch (e) {} });
+      }
+    });
+
+    function init(runIntro = true) {
+      if (runIntro) {
+        appReady = false;
+        startIntroSplash(false);
+      } else {
+        const splash = document.getElementById('intro-splash');
+        if (splash) splash.classList.add('intro-hidden');
+      }
+
+      // Load all app sections inside/behind the loading animation
+      renderHeaderAndWidgets();
+      renderFeed();
+      renderGamesGrid();
+      renderContacts();
+      renderUserReports();
+      renderProfile();
+      loadPublicData();
+
+      if (runIntro) {
+        if (document.readyState === 'complete') {
+          markAppReady();
+        } else {
+          window.addEventListener('load', markAppReady, { once: true });
+          // Ensure slow external fonts never hold the app after video ends
+          setTimeout(markAppReady, 3000);
+        }
+      } else if (!getCurrentUser() && !state.onboardingSeen) {
+        setTimeout(() => openAuthModal('register', true), 450);
+      }
+    }
+
+    init(true);
   </script>
 </body>
 </html>
