@@ -1,0 +1,32 @@
+{
+  "name": "श्री विष्णु APP - नगलिया गौरौला",
+  "short_name": "Shri Vishnu",
+  "description": "नगलिया गौरौला: गाँव की खबरें, रील वीडियो, संपर्क, मौसम, मंडी भाव और पढ़ाई के गेम्स।",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#7c3aed",
+  "background_color": "#0284c7",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

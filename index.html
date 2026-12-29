@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#7c3aed" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shri Vishnu" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>श्री विष्णु APP - नगलिया गौरौला</title>
 
   <!-- Google Fonts: Noto Sans Devanagari & Poppins -->
@@ -165,13 +173,44 @@
       visibility: hidden;
       pointer-events: none;
     }
+    .splash-brand-bg {
+      background: linear-gradient(165deg, #0369a1 0%, #0284c7 46%, #0ea5e9 72%, #15803d 100%);
+    }
+    @keyframes splashPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+    @keyframes splashProgress {
+      0% { transform: translateX(-100%); }
+      50% { transform: translateX(0%); }
+      100% { transform: translateX(100%); }
+    }
+    .splash-logo-pulse {
+      animation: splashPulse 1.8s ease-in-out infinite;
+    }
+    .splash-bar-inner {
+      animation: splashProgress 1.35s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
-  <!-- ==================== PURE FULLSCREEN LOADING ANIMATION SPLASH (NO EXTRA TEXT/UI) ==================== -->
-  <div id="intro-splash" onclick="unmuteIntroSilently()" class="fixed inset-0 z-[100] bg-black flex items-center justify-center overflow-hidden select-none">
-    <div class="relative w-full max-w-[480px] h-full overflow-hidden bg-black">
-      <video id="intro-video" class="w-full h-full object-cover block" playsinline webkit-playsinline preload="auto"></video>
+  <!-- ==================== BRANDED LOADING PANEL + OPTIONAL FULLSCREEN INTRO VIDEO ==================== -->
+  <div id="intro-splash" onclick="unmuteIntroSilently()" class="fixed inset-0 z-[100] splash-brand-bg flex items-center justify-center overflow-hidden select-none">
+    <div class="relative w-full max-w-[480px] h-full overflow-hidden flex items-center justify-center">
+      <!-- Default Branded Logo Loading Screen -->
+      <div id="intro-logo-panel" class="flex flex-col items-center justify-center px-8 text-center text-white">
+        <div class="w-32 h-32 rounded-[32px] p-1 bg-white/25 backdrop-blur-md shadow-2xl splash-logo-pulse">
+          <img src="./icon-512.png" alt="Shri Vishnu App" class="w-full h-full rounded-[28px] object-cover block" />
+        </div>
+        <h1 class="mt-5 text-[28px] leading-tight font-black tracking-tight drop-shadow">श्री विष्णु APP</h1>
+        <p class="mt-1 text-xs font-extrabold tracking-[0.22em] text-amber-200 uppercase">नगलिया गौरौला</p>
+        <div class="mt-7 w-44 h-1.5 rounded-full bg-white/25 overflow-hidden">
+          <div class="splash-bar-inner w-full h-full rounded-full bg-gradient-to-r from-amber-300 via-white to-amber-300"></div>
+        </div>
+        <p class="mt-3 text-[11px] font-bold text-white/85">ऐप लोड हो रहा है...</p>
+      </div>
+      <!-- Optional Fullscreen Intro Video (shown only if intro.mp4 or Admin video exists) -->
+      <video id="intro-video" class="hidden absolute inset-0 w-full h-full object-cover bg-black" playsinline webkit-playsinline preload="auto"></video>
     </div>
   </div>
 
@@ -481,6 +520,13 @@
           </div>
           <input id="toggle-notif" type="checkbox" checked class="w-5 h-5 accent-purple-600" />
         </div>
+        <button id="pwa-install-btn" onclick="triggerPwaInstall()" class="w-full p-4 flex items-center justify-between text-left hover:bg-purple-50/40">
+          <div>
+            <p class="text-xs font-extrabold text-purple-800">📲 फोन में ऐप इंस्टॉल करें</p>
+            <p id="pwa-install-sub" class="text-[11px] text-slate-500">होम स्क्रीन पर लोगो के साथ फुल-स्क्रीन ऐप</p>
+          </div>
+          <i class="fa-solid fa-download text-purple-600 text-xs"></i>
+        </button>
         <button onclick="replayIntroAnimation()" class="w-full p-4 flex items-center justify-between text-left hover:bg-purple-50/40">
           <div>
             <p class="text-xs font-extrabold text-slate-800">🌅 गाँव स्वागत एनीमेशन देखें</p>
@@ -3145,17 +3191,23 @@
 
       const videoUrl = await resolveIntroVideoUrl();
 
+      const logoPanel = document.getElementById('intro-logo-panel');
       if (!videoUrl) {
-        // Video not placed yet -> do not trap user on blank screen
-        introVideoEnded = true;
-        setTimeout(() => {
+        // No custom video -> show branded logo loading panel cleanly
+        vid.classList.add('hidden');
+        if (logoPanel) logoPanel.classList.remove('hidden');
+        introVideoEnded = false;
+        const holdMs = fromUserGesture ? 1500 : 1400;
+        introSafetyTimer = setTimeout(() => {
+          introVideoEnded = true;
           appReady = true;
           finishIntroSplash();
-          showToast('एनीमेशन लगाने के लिए intro.mp4 कॉपी करें या Admin Panel से वीडियो चुनें', '🎥');
-        }, 400);
+        }, holdMs);
         return;
       }
 
+      if (logoPanel) logoPanel.classList.add('hidden');
+      vid.classList.remove('hidden');
       vid.src = videoUrl;
       vid.currentTime = 0;
       vid.loop = false;
@@ -3217,7 +3269,7 @@
       const hasVid = !!(state.intro && state.intro.videoIdbV7);
       el.textContent = hasVid
         ? 'स्थिति: ✅ गैलरी से नया लोडिंग एनीमेशन सेव है'
-        : 'स्थिति: 📁 फोल्डर का intro.mp4 / 111523.mp4 उपयोग होगा';
+        : 'स्थिति: ✨ लोगो वाला डिफ़ॉल्ट लोडिंग पैनल सक्रिय (वीडियो भी लगा सकते हैं)';
     }
 
     document.getElementById('adm-intro-video-file').addEventListener('change', async e => {
@@ -3307,6 +3359,64 @@
       }
     }
 
+    /* ==================== PWA INSTALL & SERVICE WORKER ==================== */
+    let deferredInstallPrompt = null;
+
+    function isStandaloneMode() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    }
+
+    function updatePwaInstallUI() {
+      const sub = document.getElementById('pwa-install-sub');
+      if (!sub) return;
+      if (isStandaloneMode()) {
+        sub.textContent = '✅ यह ऐप पहले से फोन में इंस्टॉल है';
+      } else if (deferredInstallPrompt) {
+        sub.textContent = 'एक टैप में इंस्टॉल करें (फुल-स्क्रीन लोगो ऐप)';
+      } else {
+        sub.textContent = 'होम स्क्रीन पर लोगो के साथ फुल-स्क्रीन ऐप';
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updatePwaInstallUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      updatePwaInstallUI();
+      showToast('श्री विष्णु APP फोन में इंस्टॉल हो गया!', '🎉');
+    });
+
+    async function triggerPwaInstall() {
+      if (isStandaloneMode()) {
+        showToast('यह ऐप पहले से ही फोन में इंस्टॉल है!', '✅');
+        return;
+      }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        try { await deferredInstallPrompt.userChoice; } catch (e) {}
+        deferredInstallPrompt = null;
+        updatePwaInstallUI();
+        return;
+      }
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isIOS) {
+        showToast('Safari में Share बटन → Add to Home Screen दबाएँ', '📲');
+      } else {
+        showToast('Chrome में ऊपर ⋮ दबाएँ → Install app / Add to Home screen चुनें', '📲');
+      }
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    updatePwaInstallUI();
     init(true);
   </script>
 </body>
