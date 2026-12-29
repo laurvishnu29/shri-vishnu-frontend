@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Vishnu App</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    pre {
+      background: #111;
+      color: #0f0;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Shri Vishnu App</h1>
+  <button id="checkBtn">Test Backend Connection</button>
+  <pre id="output">Button dabao check karne ke liye...</pre>
+
+  <script>
+    // Render deploy hone ke baad apna asli URL yahan paste karna
+    const BACKEND_URL = "https://shri-vishnu-backend.onrender.com";
+
+    document.getElementById("checkBtn").addEventListener("click", async () => {
+      const output = document.getElementById("output");
+      output.textContent = "Connecting to Render...";
+      try {
+        const res = await fetch(`${BACKEND_URL}/health`);
+        const data = await res.json();
+        output.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        output.textContent = "Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
